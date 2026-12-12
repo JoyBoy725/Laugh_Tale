@@ -1,0 +1,41 @@
+<view class="page">
+  <view wx:if="{{!allowed && !loading}}" class="empty">只有开发者可以进入用户与权限</view>
+
+  <block wx:else>
+    <view class="au-title">用户（{{users.length}}）</view>
+    <view wx:if="{{error}}" class="notice notice-warn">{{error}}</view>
+
+    <view wx:for="{{users}}" wx:for-item="item" wx:key="ownerId" class="card-flat">
+      <view class="row gap-12">
+        <view class="avatar au-avatar-text">{{item.initial}}</view>
+        <view class="flex-1">
+          <view class="row gap-8">
+            <text class="t-body t-strong">{{item.ownerName}}</text>
+            <text wx:if="{{item.isMe}}" class="chip">我</text>
+          </view>
+          <view class="t-muted mt-8">
+            {{item.schoolName || '未绑定学校'}} · {{item.eduVerified ? ('已认证 ' + item.eduEmail) : '未认证'}}
+          </view>
+        </view>
+      </view>
+      <view class="row gap-12 au-wrap mt-12">
+        <view wx:for="{{roles}}" wx:for-item="role" wx:key="key"
+          class="chip {{role.key === item.role ? 'chip-active' : ''}}"
+          data-id="{{item.ownerId}}" data-role="{{role.key}}" data-current="{{item.role}}"
+          bindtap="onSetRole">{{role.name}}</view>
+      </view>
+    </view>
+
+    <view class="au-title">运行时配置</view>
+    <view wx:for="{{configs}}" wx:for-item="item" wx:key="key" class="list-item row-between"
+      data-key="{{item.key}}" bindtap="onEditConfig">
+      <view class="flex-1">
+        <view class="t-body t-mono">{{item.key}}</view>
+        <view class="t-muted mt-8">{{item.description}}</view>
+      </view>
+      <text class="chip chip-solid">{{item.valueText}}</text>
+    </view>
+
+    <view wx:if="{{loading}}" class="loading">加载中…</view>
+  </block>
+</view>

@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "校园功能地图",
+  "usingComponents": {
+    "login-panel": "/components/login-panel/login-panel",
+    "ai-ask": "/components/ai-ask/ai-ask",
+    "section-panel": "/components/section-panel/section-panel"
+  }
+}

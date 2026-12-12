@@ -1,0 +1,101 @@
+<view wx:if="{{building}}" class="sp-wrap">
+  <!-- 遮罩只压暗地图，不可点击关闭：抽屉打开时地图仍可拖动查看 -->
+  <view class="sp-scrim"></view>
+
+  <view class="sp" style="height: {{sheetPx}}px; transform: translateY({{translateY}}px); {{dragging ? '' : 'transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);'}}">
+
+    <!-- 拖动把手：点按在三档之间切换，拖动跟手 -->
+    <view class="sp-grabber" bindtouchstart="onTouchStart" bindtouchmove="onTouchMove" bindtouchend="onGrabberEnd"
+      bindtouchcancel="onTouchEnd">
+      <view class="sp-grabber-bar"></view>
+    </view>
+
+    <!-- 可拖动的头部区域 -->
+    <view class="sp-draghead" bindtouchstart="onTouchStart" bindtouchmove="onTouchMove" bindtouchend="onTouchEnd"
+      bindtouchcancel="onTouchEnd">
+      <!-- 一、建筑信息 -->
+      <view class="sp-head row-between">
+        <view class="flex-1">
+          <view class="row gap-8">
+            <text class="t-title">{{building.name}}</text>
+            <text class="chip">{{building.typeName}}</text>
+          </view>
+          <view wx:if="{{building.description}}" class="t-sub t-clamp2 mt-8">{{building.description}}</view>
+        </view>
+        <text class="sp-close t-muted" catchtap="onClose">收起</text>
+      </view>
+
+      <!-- 二、板块切换：详情固定最前，赏金榜固定最后 -->
+      <view class="sp-tabs row">
+        <view wx:for="{{tabs}}" wx:for-item="tab" wx:key="key"
+          class="sp-tab {{tab.key === activeSection ? 'sp-tab-active' : ''}} {{tab.enabled ? '' : 'sp-tab-off'}} {{tab.bounty ? 'sp-tab-bounty' : ''}} {{tab.detail ? 'sp-tab-detail' : ''}}"
+          data-key="{{tab.key}}" catchtap="onTab">{{tab.name}}</view>
+      </view>
+
+      <!-- 三、列表标题：详情板块没有这个条，让侧边栏顶到标签下面 -->
+      <view wx:if="{{!activeIsDetail}}" class="sp-list-title">
+        <text class="t-muted">{{activeIsBounty ? '这栋建筑的赏金任务' : '帖子'}}</text>
+        <text wx:if="{{posts.length}}" class="t-muted">{{posts.length}} 篇</text>
+      </view>
+    </view>
+
+    <!-- 四、详情：侧边分类栏 + 右侧联动列表（和板块一样在抽屉内切换） -->
+    <view wx:if="{{activeIsDetail}}" class="sp-detail">
+      <view wx:if="{{detailError}}" class="notice notice-warn sp-detail-pad">{{detailError}}</view>
+
+      <view wx:if="{{detailLoading}}" class="loading">加载中…</view>
+
+      <view wx:elif="{{!detailGroups.length}}" class="empty">这栋建筑还没有详情内容</view>
+
+      <view wx:else class="sp-detail-body">
+        <!-- 侧边分类栏：常见问题固定第一项 -->
+        <scroll-view class="sp-detail-side" scroll-y>
+          <view wx:for="{{detailGroups}}" wx:for-item="group" wx:key="id"
+            class="sp-detail-cat {{group.id === detailActiveGroupId ? 'sp-detail-cat-active' : ''}}"
+            data-id="{{group.id}}" bindtap="onDetailGroup">{{group.name}}</view>
+          <view class="sp-bottom-pad" style="height: {{bottomPad}}px"></view>
+        </scroll-view>
+
+        <!-- 右侧联动列表：点条目才进新页面 -->
+        <scroll-view class="sp-detail-main" scroll-y bindscroll="onScroll"
+          bindtouchstart="onBodyTouchStart" bindtouchmove="onBodyTouchMove"
+          bindtouchend="onBodyTouchEnd" bindtouchcancel="onBodyTouchEnd">
+          <!-- 分类说明：食堂写窗口位置 / 结算方式等整栏适用的信息 -->
+          <view wx:if="{{detailActiveNote}}" class="sp-detail-note">{{detailActiveNote}}</view>
+
+          <view wx:for="{{detailVisibleItems}}" wx:for-item="item" wx:key="id"
+            class="sp-detail-item" data-id="{{item.id}}" bindtap="onDetailItem">
+            <view class="sp-detail-item-head">
+              <text class="sp-detail-name">{{item.name}}</text>
+              <text wx:if="{{item.priceText}}" class="sp-detail-price">{{item.priceText}}</text>
+            </view>
+            <view wx:if="{{item.summary}}" class="t-sub mt-8">{{item.summary}}</view>
+          </view>
+
+          <view wx:if="{{!detailVisibleItems.length}}" class="empty">这个分类下还没有内容</view>
+
+          <!-- 停在半屏档时抽屉底部在屏幕外：补一段留白，滚到底才不会挡住最后一条 -->
+          <view class="sp-bottom-pad" style="height: {{bottomPad}}px"></view>
+        </scroll-view>
+      </view>
+    </view>
+
+    <!-- 五、帖子列表：内容在顶部时下拉会接管手势拖动抽屉 -->
+    <scroll-view wx:else class="sp-body" scroll-y bindscrolltolower="onLoadMore"
+      bindscroll="onScroll" bindtouchstart="onBodyTouchStart" bindtouchmove="onBodyTouchMove"
+      bindtouchend="onBodyTouchEnd" bindtouchcancel="onBodyTouchEnd">
+      <view wx:if="{{!activeEnabled}}" class="empty">{{emptyText}}</view>
+      <view wx:elif="{{!posts.length && !loading}}" class="empty">
+        <view>{{activeIsBounty ? '这栋建筑还没有赏金任务' : '这个板块还没有帖子'}}</view>
+        <button class="btn btn-sm btn-ghost mt-16" bindtap="onCreate">发第一篇</button>
+      </view>
+      <view wx:else>
+        <post-card wx:for="{{posts}}" wx:for-item="post" wx:key="id" post="{{post}}" bind:tap="onTapPost"
+          bind:tapowner="onTapOwner" />
+        <view wx:if="{{loading}}" class="loading">加载中…</view>
+        <view wx:elif="{{!hasMore && posts.length}}" class="loading">没有更多了</view>
+      </view>
+      <view class="sp-bottom-pad" style="height: {{bottomPad}}px"></view>
+    </scroll-view>
+  </view>
+</view>

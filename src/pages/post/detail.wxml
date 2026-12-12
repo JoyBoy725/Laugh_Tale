@@ -1,0 +1,158 @@
+<view class="page detail-page">
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+  <view wx:elif="{{error}}" class="empty">{{error}}</view>
+
+  <block wx:elif="{{post}}">
+    <scroll-view class="detail-scroll" scroll-y scroll-into-view="{{scrollIntoComment}}"
+      scroll-with-animation>
+      <view class="detail-head">
+        <view class="row gap-8 detail-tags">
+          <text class="chip">{{post.sectionName}}</text>
+          <text wx:if="{{post.buildingName}}" class="chip" bindtap="onTapBuilding">{{post.buildingName}}</text>
+          <text wx:if="{{post.schoolName}}" class="badge">{{post.schoolName}}</text>
+          <text wx:if="{{post.hotPaid}}" class="chip chip-solid">热榜</text>
+          <text class="chip {{post.isApproved ? 'chip-ok' : (post.isRejected ? 'chip-warn' : '')}}">{{post.statusName}}</text>
+        </view>
+        <view class="t-title mt-12">{{post.title}}</view>
+        <view class="row-between mt-12">
+          <text class="t-sub detail-owner" data-id="{{post.ownerId}}" bindtap="onTapUser">{{post.ownerName}}</text>
+          <text class="t-muted">{{post.createdAtText}}</text>
+        </view>
+        <view wx:if="{{post.rejectReason}}" class="notice notice-warn mt-12">未通过原因：{{post.rejectReason}}</view>
+        <view wx:if="{{post.content}}" class="detail-content mt-16">{{post.content}}</view>
+        <view wx:if="{{post.images.length}}" class="detail-images mt-16">
+          <image wx:for="{{post.images}}" wx:for-item="img" wx:key="*this" class="detail-image" src="{{img}}"
+            mode="widthFix" data-src="{{img}}" bindtap="onPreviewImage" />
+        </view>
+        <view wx:if="{{post.hasTags}}" class="row gap-8 detail-tags mt-16">
+          <text wx:for="{{post.tags}}" wx:for-item="tag" wx:key="*this" class="badge">#{{tag}}</text>
+        </view>
+
+        <!-- 互动行：跟随帖子内容，不占底部输入区 -->
+        <view class="detail-actions">
+          <view class="detail-action {{liked ? 'detail-action-on' : ''}}" bindtap="onLike">
+            <text class="detail-action-icon">{{liked ? '★' : '☆'}}</text>
+            <text>点赞 {{post.likeCount}}</text>
+          </view>
+          <view class="detail-action" bindtap="onFocusComment">
+            <text class="detail-action-icon">✎</text>
+            <text>评论 {{post.commentCount}}</text>
+          </view>
+          <view class="detail-action {{collected ? 'detail-action-on' : ''}}" bindtap="onCollect">
+            <text class="detail-action-icon">{{collected ? '■' : '□'}}</text>
+            <text>收藏 {{post.collectCount}}</text>
+          </view>
+          <view wx:if="{{isMine && post.isPending}}" class="detail-action" bindtap="onEdit">
+            <text>修改</text>
+          </view>
+          <view wx:if="{{isMine}}" class="detail-action" bindtap="onDeletePost">
+            <text>删除</text>
+          </view>
+          <view wx:elif="{{signedIn}}" class="detail-action" bindtap="onReportPost">
+            <text>举报</text>
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{post.hasBounty}}" class="detail-bounty">
+        <view class="row-between">
+          <view class="row gap-8">
+            <text class="chip chip-warn">赏金 ¥{{post.bountyAmount}}</text>
+            <text class="chip">{{post.bountyType === 'paid' ? '付费热榜' : '免费赏金任务'}}</text>
+          </view>
+          <text class="t-sub">{{post.bountyStatusName}}</text>
+        </view>
+        <view wx:if="{{order}}" class="t-sub mt-12">接单人：{{order.acceptorName}} · {{paymentStatusName}}</view>
+        <view wx:if="{{order && order.paymentNote}}" class="t-muted mt-8">{{order.paymentNote}}</view>
+        <view class="row gap-12 mt-16">
+          <button wx:if="{{canAccept}}" class="btn btn-sm" bindtap="onAccept">接单</button>
+          <button wx:if="{{canSubmit}}" class="btn btn-sm" bindtap="onSubmitBounty">提交完成</button>
+          <button wx:if="{{canConfirm}}" class="btn btn-sm" bindtap="onConfirmBounty">确认完成</button>
+          <button wx:if="{{canCancel}}" class="btn btn-sm btn-ghost" bindtap="onCancelBounty">取消</button>
+        </view>
+      </view>
+
+      <view class="detail-comments">
+        <view class="detail-comments-title">评论 {{post.commentCount}}</view>
+        <view wx:if="{{!comments.length}}" class="empty">还没有评论</view>
+        <view wx:for="{{comments}}" wx:for-item="item" wx:key="id" id="c{{item.id}}"
+          class="comment {{item.isFocus ? 'comment-focus' : ''}}">
+          <view class="row-between">
+            <text class="t-sub t-strong detail-owner" data-id="{{item.ownerId}}" bindtap="onTapUser">{{item.ownerName}}</text>
+            <text class="t-muted">{{item.timeText}}</text>
+          </view>
+          <view class="t-body mt-8">{{item.content}}</view>
+          <view class="row gap-12 mt-12">
+            <view class="comment-btn {{item.liked ? 'comment-btn-on' : ''}}" data-id="{{item.id}}" data-liked="{{item.liked ? 1 : 0}}"
+              bindtap="onLikeComment">
+              <text class="comment-btn-icon">{{item.liked ? '★' : '☆'}}</text>
+              <text>点赞 {{item.likeCount}}</text>
+            </view>
+            <view class="comment-btn" data-id="{{item.id}}" data-root="{{item.id}}" data-name="{{item.ownerName}}" bindtap="onReply">
+              <text class="comment-btn-icon">✎</text>
+              <text>评论 {{item.replyCount}}</text>
+            </view>
+            <view wx:if="{{item.isMine}}" class="comment-btn" data-id="{{item.id}}" bindtap="onDeleteComment">
+              <text>删除</text>
+            </view>
+            <view wx:elif="{{signedIn}}" class="comment-btn" data-id="{{item.id}}" bindtap="onReportComment">
+              <text>举报</text>
+            </view>
+          </view>
+          <view wx:for="{{item.replies}}" wx:for-item="reply" wx:key="id" id="c{{reply.id}}"
+            class="reply {{reply.isFocus ? 'reply-focus' : ''}}">
+            <view class="row-between">
+              <text class="t-sub t-strong detail-owner" data-id="{{reply.ownerId}}" bindtap="onTapUser">{{reply.ownerName}}</text>
+              <text class="t-muted">{{reply.timeText}}</text>
+            </view>
+            <view class="t-body mt-8">
+              <!-- 二级及以后的回复都标出 @ 对象：二级评论挂在同一棵树下，
+                   不标就看不出这条到底是回给谁的。 -->
+              <text wx:if="{{reply.replyToName}}" class="reply-at" data-id="{{reply.replyToId}}"
+                catchtap="onTapUser">@{{reply.replyToName}}</text>{{reply.content}}
+            </view>
+            <view class="row gap-12 mt-12">
+              <view class="comment-btn {{reply.liked ? 'comment-btn-on' : ''}}" data-id="{{reply.id}}" data-liked="{{reply.liked ? 1 : 0}}"
+                bindtap="onLikeComment">
+                <text class="comment-btn-icon">{{reply.liked ? '★' : '☆'}}</text>
+                <text>点赞 {{reply.likeCount}}</text>
+              </view>
+              <view class="comment-btn" data-id="{{reply.id}}" data-root="{{item.id}}" data-name="{{reply.ownerName}}" bindtap="onReply">
+                <text class="comment-btn-icon">✎</text>
+                <text>评论</text>
+              </view>
+              <view wx:if="{{reply.isMine}}" class="comment-btn" data-id="{{reply.id}}" bindtap="onDeleteComment">
+                <text>删除</text>
+              </view>
+              <view wx:elif="{{signedIn}}" class="comment-btn" data-id="{{reply.id}}" bindtap="onReportComment">
+                <text>举报</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 底部只留评论输入；键盘高度由 barStyle 顶起，不靠系统推挤整页 -->
+    <view class="detail-bar" style="{{barStyle}}">
+      <block wx:if="{{canComment}}">
+        <view wx:if="{{replyTo}}" class="row-between mb-8">
+          <text class="t-muted">回复 {{replyTo.ownerName}}</text>
+          <text class="t-muted" bindtap="onCancelReply">取消</text>
+        </view>
+        <view class="detail-comment-row">
+          <input class="input detail-input" value="{{input}}" placeholder="说点什么" maxlength="300"
+            bindinput="onInput" bindconfirm="onSubmitComment" confirm-type="send"
+            adjust-position="{{adjustPosition}}" cursor-spacing="24"
+            focus="{{commentFocus}}" bindblur="onInputBlur" />
+          <button class="btn detail-send" bindtap="onSubmitComment" disabled="{{submitting || !input}}">发送</button>
+        </view>
+        <view class="detail-input-count {{input.length >= 280 ? 't-warn' : ''}}">{{input.length}} / 300</view>
+      </block>
+      <view wx:else class="t-muted">帖子通过审核后可以评论</view>
+    </view>
+  </block>
+
+  <!-- 举报弹层：帖子与评论共用，open() 时传入目标 -->
+  <report-sheet id="reportSheet" bind:success="onReportSuccess" />
+</view>

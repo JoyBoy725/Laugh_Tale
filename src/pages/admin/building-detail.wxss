@@ -1,0 +1,77 @@
+.adb-top {
+  padding: 20rpx 28rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.adb-section {
+  padding: 24rpx 28rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.adb-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+}
+
+/* 分类横向铺开：每栋楼的分类数量不定（楼层 / 口味 / 窗口类型），不换行，横向滚 */
+.adb-chips {
+  white-space: nowrap;
+}
+
+.adb-chip {
+  margin-right: 12rpx;
+}
+
+/* 表单卡片：灰底和下面的列表区分开 */
+.adb-form {
+  margin-top: 24rpx;
+  padding: 24rpx;
+  border: 1rpx solid var(--line);
+  border-radius: 6rpx;
+  background-color: var(--bg-soft);
+}
+
+/* 正文输入框：比默认的 200rpx 高一档，5000 字的长内容要能多看几行 */
+.adb-content {
+  min-height: 280rpx;
+}
+
+/* 属性表一行：标签定宽、值自适应、最右是删除 */
+.adb-attr {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.adb-attr-label {
+  flex: 0 0 200rpx;
+}
+
+.adb-attr-value {
+  flex: 1;
+  min-width: 0;
+}
+
+.adb-attr-del {
+  flex-shrink: 0;
+  color: var(--warn);
+}
+
+.adb-link {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 6rpx;
+}
+
+.adb-danger {
+  color: var(--warn);
+  border-color: var(--line);
+}
+
+.adb-arrow {
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}

@@ -1,0 +1,36 @@
+.post-card {
+  padding: 24rpx 28rpx;
+  border-bottom: 1rpx solid var(--line);
+  background-color: var(--bg);
+}
+
+.pc-tags {
+  flex-wrap: wrap;
+}
+
+.pc-time {
+  flex-shrink: 0;
+  margin-left: 12rpx;
+}
+
+.pc-counts {
+  flex-shrink: 0;
+}
+
+/* 昵称可点进用户空间：加大点击热区 */
+.pc-owner {
+  padding: 8rpx 0;
+}
+
+.pc-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.pc-thumb {
+  width: 168rpx;
+  height: 168rpx;
+  border-radius: 6rpx;
+  background-color: var(--bg-sunken);
+}

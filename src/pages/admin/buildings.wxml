@@ -1,0 +1,154 @@
+<view class="page">
+  <view wx:if="{{!allowed && !loading}}" class="empty">只有开发者可以进入建筑管理</view>
+
+  <block wx:else>
+    <view class="ab-top">
+      <picker mode="selector" range="{{schoolNames}}" value="{{schoolIndex}}" bindchange="onSchoolChange">
+        <view class="input row-between">
+          <text>{{schoolNames[schoolIndex] || '还没有学校'}}</text>
+          <text class="t-muted">切换学校</text>
+        </view>
+      </picker>
+      <view class="row gap-12 mt-12">
+        <button class="btn btn-sm btn-ghost flex-1" bindtap="onToggleSchoolForm">学校信息</button>
+        <button class="btn btn-sm btn-ghost flex-1" bindtap="onNewSchool">新增学校</button>
+      </view>
+      <view class="row gap-12 mt-12">
+        <button class="btn btn-sm btn-ghost flex-1" bindtap="onToggleRoadForm">道路导入</button>
+        <button class="btn btn-sm btn-ghost flex-1" bindtap="onExport">导出 JSON</button>
+      </view>
+      <view wx:if="{{error}}" class="notice notice-warn mt-12">{{error}}</view>
+    </view>
+
+    <view wx:if="{{showRoadForm}}" class="card-flat">
+      <view class="t-strong mb-16">替换本校道路</view>
+      <textarea class="textarea ab-outline" value="{{roadText}}"
+        placeholder="粘贴 roads 数组：[{&quot;name&quot;:&quot;主干道&quot;,&quot;kind&quot;:&quot;road&quot;,&quot;path&quot;:[[121.5,31.28],[121.51,31.29]]}]"
+        placeholder-style="line-height: 36rpx;" bindinput="onRoadText" />
+      <view class="t-muted mt-8">会先清空这个学校已有的道路再整体写入。kind 可填 road / path / water / green。</view>
+      <button class="btn btn-block mt-16" bindtap="onReplaceRoads">替换道路</button>
+    </view>
+
+    <view wx:if="{{showSchoolForm}}" class="card-flat">
+      <view class="t-strong mb-16">{{schoolForm.id ? '修改学校信息' : '新增学校'}}</view>
+      <view class="field">
+        <view class="field-label">名称</view>
+        <input class="input" value="{{schoolForm.name}}" data-field="name" bindinput="onSchoolField" />
+      </view>
+      <view class="row gap-12">
+        <view class="field flex-1">
+          <view class="field-label">简称</view>
+          <input class="input" value="{{schoolForm.shortName}}" data-field="shortName" bindinput="onSchoolField" />
+        </view>
+        <view class="field flex-1">
+          <view class="field-label">城市</view>
+          <input class="input" value="{{schoolForm.city}}" data-field="city" bindinput="onSchoolField" />
+        </view>
+      </view>
+      <view class="row gap-12">
+        <view class="field flex-1">
+          <view class="field-label">中心纬度（GCJ-02）</view>
+          <input class="input" type="digit" value="{{schoolForm.centerLat}}" data-field="centerLat"
+            bindinput="onSchoolField" />
+        </view>
+        <view class="field flex-1">
+          <view class="field-label">中心经度（GCJ-02）</view>
+          <input class="input" type="digit" value="{{schoolForm.centerLng}}" data-field="centerLng"
+            bindinput="onSchoolField" />
+        </view>
+      </view>
+      <view class="field">
+        <view class="field-label">默认缩放级别</view>
+        <input class="input" type="number" value="{{schoolForm.defaultScale}}" data-field="defaultScale"
+          bindinput="onSchoolField" />
+      </view>
+      <button class="btn btn-block" bindtap="onSaveSchool">保存学校</button>
+    </view>
+
+    <view class="ab-title row-between">
+      <text>建筑（{{buildings.length}}）</text>
+      <button class="btn btn-sm" bindtap="onNewBuilding">新增建筑</button>
+    </view>
+
+    <view wx:if="{{!buildings.length && !loading}}" class="empty">这个学校还没有建筑</view>
+
+    <view wx:for="{{buildings}}" wx:for-item="item" wx:key="buildingId" class="card-flat">
+      <view class="row-between">
+        <text class="t-body t-strong">{{item.name}}</text>
+        <text class="chip">{{item.typeName}}</text>
+      </view>
+      <view class="t-sub mt-8">板块：{{item.sectionsText}}</view>
+      <view class="t-muted mt-8">轮廓 {{item.vertexCount}} 个顶点 · 中心 {{item.centerText}}</view>
+      <view wx:if="{{item.description}}" class="t-muted mt-8">{{item.description}}</view>
+      <view class="row gap-12 mt-12">
+        <button class="btn btn-sm btn-ghost flex-1" data-id="{{item.buildingId}}" bindtap="onEditBuilding">改版</button>
+        <button class="btn btn-sm btn-ghost flex-1" data-id="{{item.buildingId}}" bindtap="onMerge">合并</button>
+        <button class="btn btn-sm btn-ghost flex-1" data-id="{{item.buildingId}}" data-name="{{item.name}}"
+          bindtap="onDemolish">拆除</button>
+      </view>
+    </view>
+
+    <view wx:if="{{mergeSource}}" class="card-flat">
+      <view class="t-strong">把「{{mergeSource.name}}」合并进：</view>
+      <picker class="mt-12" mode="selector" range="{{mergeNames}}" value="{{mergeTargetIndex}}"
+        bindchange="onMergeTargetChange">
+        <view class="input row-between">
+          <text>{{mergeNames[mergeTargetIndex]}}</text>
+          <text class="t-muted">选择</text>
+        </view>
+      </picker>
+      <view class="t-muted mt-8">合并后原建筑从地图消失，它的帖子会跟着目标建筑一起显示。</view>
+      <view class="row gap-12 mt-12">
+        <button class="btn btn-sm btn-ghost flex-1" bindtap="onCancelMerge">取消</button>
+        <button class="btn btn-sm flex-1" bindtap="onConfirmMerge">确认合并</button>
+      </view>
+    </view>
+
+    <view class="ab-title row-between">
+      <text>建筑类型（{{types.length}}）</text>
+      <button class="btn btn-sm btn-ghost" bindtap="onNewType">新增类型</button>
+    </view>
+
+    <view wx:for="{{types}}" wx:for-item="item" wx:key="typeKey" class="list-item row-between"
+      data-key="{{item.typeKey}}" bindtap="onEditType">
+      <view class="flex-1">
+        <view class="row gap-8">
+          <text class="t-body">{{item.typeName}}</text>
+          <text class="badge">{{item.typeKey}}</text>
+        </view>
+        <view class="t-muted mt-8">默认板块：{{item.sectionsText}}</view>
+      </view>
+      <text class="t-muted">编辑</text>
+    </view>
+
+    <view wx:if="{{showTypeForm}}" class="card-flat">
+      <view class="t-strong mb-16">{{typeForm.typeKey ? '修改类型' : '新增类型'}}</view>
+      <view class="row gap-12">
+        <view class="field flex-1">
+          <view class="field-label">标识（英文，不重复）</view>
+          <input class="input" value="{{typeForm.typeKey}}" data-field="typeKey" bindinput="onTypeField" />
+        </view>
+        <view class="field flex-1">
+          <view class="field-label">名称</view>
+          <input class="input" value="{{typeForm.typeName}}" data-field="typeName" bindinput="onTypeField" />
+        </view>
+      </view>
+      <view class="field">
+        <view class="field-label">默认板块</view>
+        <view class="row gap-12 ab-wrap">
+          <view wx:for="{{typeSectionOptions}}" wx:for-item="option" wx:key="key"
+            class="chip {{option.selected ? 'chip-active' : ''}}"
+            data-key="{{option.key}}" bindtap="onToggleTypeSection">{{option.name}}</view>
+        </view>
+      </view>
+      <view class="field">
+        <view class="field-label">排序</view>
+        <input class="input" type="number" value="{{typeForm.sortOrder}}" data-field="sortOrder"
+          bindinput="onTypeField" />
+      </view>
+      <button class="btn btn-block" bindtap="onSaveType">保存类型</button>
+    </view>
+
+    <view wx:if="{{loading}}" class="loading">加载中…</view>
+  </block>
+</view>

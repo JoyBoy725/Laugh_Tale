@@ -1,0 +1,7 @@
+<view class="page">
+  <view wx:if="{{!posts.length && !loading}}" class="empty">还没有发过帖子</view>
+  <post-card wx:for="{{posts}}" wx:for-item="post" wx:key="id" post="{{post}}"
+    showStatus showSchool bind:tap="onTapPost" bind:tapowner="onTapOwner" />
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+  <view wx:elif="{{!hasMore && posts.length}}" class="loading">没有更多了</view>
+</view>

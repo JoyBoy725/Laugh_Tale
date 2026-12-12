@@ -1,0 +1,226 @@
+.sp-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+
+/* 遮罩只压暗地图，不可点：抽屉打开时地图仍可拖动 */
+.sp-scrim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background-color: rgba(17, 17, 17, 0.12);
+}
+
+.sp {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+  border-top: 2rpx solid var(--line-strong);
+  border-top-left-radius: 16rpx;
+  border-top-right-radius: 16rpx;
+  overflow: hidden;
+  pointer-events: auto;
+  will-change: transform;
+}
+
+/* 拖动把手：提示面板可以拖动 */
+.sp-grabber {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44rpx;
+  flex-shrink: 0;
+  background-color: var(--bg-soft);
+}
+
+.sp-grabber-bar {
+  width: 80rpx;
+  height: 8rpx;
+  border-radius: 4rpx;
+  background-color: var(--line-strong);
+}
+
+.sp-draghead {
+  flex-shrink: 0;
+}
+
+/* 一、建筑信息：灰底分区 */
+.sp-head {
+  padding: 12rpx 28rpx 20rpx;
+  background-color: var(--bg-soft);
+  border-bottom: 1rpx solid var(--line);
+}
+
+.sp-close {
+  flex-shrink: 0;
+  padding: 8rpx 0 8rpx 24rpx;
+}
+
+/* 二、板块切换：白底独立条 */
+.sp-tabs {
+  padding: 0 28rpx;
+  background-color: var(--bg);
+  border-bottom: 2rpx solid var(--line-strong);
+}
+
+.sp-tab {
+  padding: 16rpx 0;
+  margin-right: 40rpx;
+  border-bottom: 4rpx solid transparent;
+  color: var(--text-2);
+  font-size: 26rpx;
+}
+
+.sp-tab-active {
+  border-bottom-color: var(--line-strong);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.sp-tab-off {
+  color: var(--text-3);
+}
+
+/* 赏金榜：固定排在最后，用左侧竖线与板块区分开 */
+.sp-tab-bounty {
+  margin-left: 8rpx;
+  padding-left: 32rpx;
+  border-left: 1rpx solid var(--line);
+}
+
+/* 详情：固定排在最前，用右侧竖线与板块区分开 */
+.sp-tab-detail {
+  margin-right: 40rpx;
+  padding-right: 32rpx;
+  border-right: 1rpx solid var(--line);
+}
+
+/* 三、帖子列表 */
+.sp-list-title {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12rpx 28rpx;
+  background-color: var(--bg-sunken);
+  border-bottom: 1rpx solid var(--line);
+}
+
+.sp-body {
+  flex: 1;
+  min-height: 0;
+  background-color: var(--bg);
+}
+
+/* 四、详情：侧边分类栏 + 右侧联动列表
+   .sp 是 flex 列容器，这里 flex:1 撑满剩余高度，两个 scroll-view 才能各自独立滚动。 */
+.sp-detail {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  background-color: var(--bg);
+}
+
+.sp-detail-pad {
+  margin: 16rpx 24rpx 0;
+}
+
+.sp-detail-body {
+  display: flex;
+  flex-direction: row;
+  flex: 1;
+  min-height: 0;
+}
+
+.sp-detail-side {
+  width: 176rpx;
+  flex-shrink: 0;
+  height: 100%;
+  background-color: var(--bg-sunken);
+  border-right: 1rpx solid var(--line);
+}
+
+.sp-detail-cat {
+  padding: 26rpx 18rpx;
+  font-size: 26rpx;
+  color: var(--text-2);
+  border-left: 4rpx solid transparent;
+  word-break: break-word;
+}
+
+/* 选中项：白底 + 左侧粗线，和右侧列表连成一片 */
+.sp-detail-cat-active {
+  background-color: var(--bg);
+  border-left-color: var(--line-strong);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.sp-detail-main {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  background-color: var(--bg);
+}
+
+/* 分类说明：食堂的窗口位置 / 结算方式等整栏适用的信息 */
+.sp-detail-note {
+  padding: 16rpx 24rpx;
+  background-color: var(--bg-soft);
+  border-bottom: 1rpx solid var(--line);
+  font-size: 22rpx;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+
+.sp-detail-item {
+  padding: 22rpx 24rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.sp-detail-item:last-child {
+  border-bottom: none;
+}
+
+/* 名称和价格同一行：价格右对齐、不换行，名称太长时省略 */
+.sp-detail-item-head {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.sp-detail-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 30rpx;
+  font-weight: 600;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.sp-detail-price {
+  flex-shrink: 0;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* 底部补偿留白：高度由 JS 按当前停靠档位算（见组件里的 hiddenPx）。 */
+.sp-bottom-pad {
+  width: 100%;
+  flex-shrink: 0;
+}

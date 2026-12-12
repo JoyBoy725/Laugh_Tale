@@ -1,0 +1,218 @@
+/* 分区块：每块用「灰底标题条 + 白底内容」区分，赏金块额外加强调边框 */
+.block {
+  margin-bottom: 24rpx;
+  border: 1rpx solid var(--line);
+  border-radius: 8rpx;
+  overflow: hidden;
+  background-color: var(--bg);
+}
+
+.block-accent {
+  border-color: var(--line-strong);
+}
+
+.block-title {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14rpx 24rpx;
+  background-color: var(--bg-sunken);
+  border-bottom: 1rpx solid var(--line);
+  color: var(--text);
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.block-title-note {
+  color: var(--text-3);
+  font-size: 22rpx;
+  font-weight: 400;
+}
+
+.block-body {
+  padding: 20rpx 24rpx 24rpx;
+}
+
+.create-label {
+  margin-bottom: 10rpx;
+  color: var(--text-2);
+  font-size: 24rpx;
+}
+
+.create-wrap {
+  flex-wrap: wrap;
+}
+
+/* 标题 / 赏金金额 / 弹层搜索框的高度统一由 app.wxss 的 .input 给（88rpx）。
+   不要在这里补 padding-top / padding-bottom：宿主一旦留上下 padding，wx-input 内层
+   （min-height: 1.4rem）会比内容区高，溢出被裁，占位符和空值光标又会偏移。 */
+
+/* 「未选择」态的选择器：整行可点 */
+.create-picker {
+  height: 88rpx;
+  padding: 0 20rpx;
+  border: 1rpx solid var(--line);
+  border-radius: 6rpx;
+  background-color: var(--bg);
+}
+
+/* 已选中的建筑：反色强调 */
+.create-picked {
+  height: 88rpx;
+  padding: 0 20rpx;
+  border: 1rpx solid var(--accent);
+  border-radius: 6rpx;
+  background-color: var(--bg-soft);
+}
+
+.create-picked-clear {
+  flex: none;
+  padding-left: 24rpx;
+  color: var(--text-3);
+  font-size: 24rpx;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.create-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.create-image-wrap {
+  position: relative;
+  width: 168rpx;
+  height: 168rpx;
+}
+
+.create-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 6rpx;
+  background-color: var(--bg-sunken);
+}
+
+.create-image-remove {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 2rpx 12rpx;
+  border-top-left-radius: 6rpx;
+  background-color: rgba(17, 17, 17, 0.75);
+  color: #ffffff;
+  font-size: 20rpx;
+}
+
+.create-image-add {
+  width: 168rpx;
+  height: 168rpx;
+  border: 1rpx dashed var(--line);
+  border-radius: 6rpx;
+  color: var(--text-3);
+  font-size: 24rpx;
+  line-height: 166rpx;
+  text-align: center;
+}
+
+/* 底部弹层：建筑 / 话题选择共用。
+   面板高度固定为最高档像素（由内联 style 给），靠 transform 上下移动：
+   拖动时只改 transform 不触发重排，松手后开过渡归位。 */
+.sheet-mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background-color: rgba(17, 17, 17, 0.4);
+}
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  background-color: var(--bg);
+  border-top: 2rpx solid var(--line-strong);
+  border-top-left-radius: 16rpx;
+  border-top-right-radius: 16rpx;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.sheet-grabber {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44rpx;
+  flex-shrink: 0;
+  background-color: var(--bg-soft);
+}
+
+.sheet-grabber-bar {
+  width: 80rpx;
+  height: 8rpx;
+  border-radius: 4rpx;
+  background-color: var(--line-strong);
+}
+
+/* 把手 + 标题 + 搜索框整体可拖 */
+.sheet-draghead {
+  flex-shrink: 0;
+}
+
+.sheet-head {
+  flex-shrink: 0;
+  padding: 16rpx 28rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.sheet-search {
+  flex-shrink: 0;
+  padding: 16rpx 28rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.sheet-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  background-color: var(--bg);
+}
+
+.sheet-group-title {
+  padding: 16rpx 28rpx 8rpx;
+  background-color: var(--bg-sunken);
+  color: var(--text-2);
+  font-size: 22rpx;
+}
+
+.sheet-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  height: 88rpx;
+  padding: 0 28rpx;
+  border-bottom: 1rpx solid var(--line);
+  color: var(--text);
+  font-size: 28rpx;
+}
+
+.sheet-item-on {
+  background-color: var(--bg-soft);
+  font-weight: 600;
+}
+
+.sheet-topic-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  padding: 16rpx 28rpx 24rpx;
+  border-bottom: 1rpx solid var(--line);
+}

@@ -1,0 +1,23 @@
+.profile-avatar-row {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding: 32rpx 28rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.profile-avatar-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-2);
+  font-size: 36rpx;
+  font-weight: 600;
+}
+
+/* 昵称 / 签名输入框的高度统一由 app.wxss 的 .input-me 给（72rpx，真机确认过合适）。
+   不要在这里补 padding-top / padding-bottom：宿主一旦留上下 padding，wx-input 内层
+   （min-height: 1.4rem）会比内容区高，溢出被裁，占位符和空值光标又会偏移。 */
+.profile-textarea {
+  min-height: 240rpx;
+}

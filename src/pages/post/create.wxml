@@ -1,0 +1,181 @@
+<view class="page">
+  <view class="page-pad">
+    <view wx:if="{{error}}" class="notice notice-warn mb-16">{{error}}</view>
+    <view wx:if="{{crossSchool}}" class="notice mb-16">正在查看外校，只能发布到「校外」板块，且不能关联校内建筑</view>
+
+    <!-- 一、板块 -->
+    <view class="block">
+      <view class="block-title">板块</view>
+      <view class="block-body">
+        <view class="row gap-12 create-wrap">
+          <view wx:for="{{sections}}" wx:for-item="item" wx:key="key"
+            class="chip {{item.key === section ? 'chip-active' : ''}}"
+            data-key="{{item.key}}" bindtap="onSection">{{item.name}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 二、赏金：紧跟板块，用强调边框区分 -->
+    <view class="block block-accent">
+      <view class="block-title">赏金（可不填）</view>
+      <view class="block-body">
+        <view class="row gap-12 create-wrap">
+          <view wx:for="{{bountyTypes}}" wx:for-item="item" wx:key="key"
+            class="chip {{item.key === bountyType ? 'chip-active' : ''}}"
+            data-key="{{item.key}}" bindtap="onBountyType">{{item.name}}</view>
+        </view>
+        <block wx:if="{{bountyType !== 'none'}}">
+          <input class="input mt-12" type="digit" value="{{bountyAmount}}"
+            placeholder="赏金金额，可填 0（等于求助帖）" bindinput="onBountyAmount" />
+          <view class="t-muted mt-8">
+            {{bountyType === 'free' ? '免费赏金任务：有人接单并完成后，由你确认完成。' : '付费热榜：演示阶段不收款，提交后由开发者在后台手动放到热榜。'}}
+          </view>
+          <!-- 付费热榜在轮播图里只露标题，提醒用户把需求写进标题 -->
+          <view wx:if="{{bountyType === 'paid'}}" class="notice notice-warn mt-12">
+            热榜轮播图只展示标题，看不到正文。请把「要做什么、什么时间、什么地点」直接写进标题，例：明早 7 点帮带一份早餐到学生公寓。
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <!-- 三、关联建筑：搜索选择，不做长列表滑动 -->
+    <view class="block">
+      <view class="block-title">关联建筑（可不选）</view>
+      <view class="block-body">
+        <view wx:if="{{buildingName}}" class="create-picked row-between">
+          <view class="flex-1 t-ellipsis">
+            <text class="t-body">{{buildingName}}</text>
+            <text wx:if="{{buildingTypeName}}" class="t-muted">　{{buildingTypeName}}</text>
+          </view>
+          <text class="create-picked-clear" bindtap="onClearBuilding">清除</text>
+        </view>
+        <view wx:else class="create-picker row-between" bindtap="onOpenBuilding">
+          <text class="t-muted">未关联建筑</text>
+          <text class="t-muted">搜索选择 ›</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 四、内容 -->
+    <view class="block">
+      <view class="block-title">内容</view>
+      <view class="block-body">
+        <view class="create-label">标题</view>
+        <input class="input" value="{{title}}" placeholder="一句话说清楚" maxlength="60" bindinput="onTitle" />
+
+        <view class="create-label mt-16">正文</view>
+        <textarea class="textarea" value="{{content}}" placeholder="写下你的经验、攻略或问题" maxlength="500"
+          placeholder-style="line-height: 42rpx;" bindinput="onContent" />
+        <view class="t-muted mt-8">已输入 {{content.length}} / 500</view>
+
+        <view class="create-label mt-16">图片（最多 9 张）</view>
+        <view class="create-images">
+          <view wx:for="{{images}}" wx:for-item="item" wx:for-index="index" wx:key="path" class="create-image-wrap">
+            <image class="create-image" src="{{item.preview}}" mode="aspectFill" />
+            <text class="create-image-remove" data-index="{{index}}" bindtap="onRemoveImage">删除</text>
+          </view>
+          <view wx:if="{{images.length < 9}}" class="create-image-add" bindtap="onChooseImage">
+            {{uploading ? '上传中' : '添加'}}
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 五、话题：只能从系统话题里选 -->
+    <view class="block">
+      <view class="block-title">
+        <text>话题（最多 5 个）</text>
+        <text class="block-title-note">{{tags.length}} / 5</text>
+      </view>
+      <view class="block-body">
+        <view wx:if="{{tags.length}}" class="row gap-8 create-wrap mb-12">
+          <text wx:for="{{tags}}" wx:for-item="tag" wx:for-index="index" wx:key="*this" class="chip chip-active"
+            data-index="{{index}}" bindtap="onRemoveTag">#{{tag}} ×</text>
+        </view>
+        <view class="create-picker row-between" bindtap="onOpenTopic">
+          <text class="t-muted">{{tags.length ? '继续添加' : '选择话题'}}</text>
+          <text class="t-muted">›</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-spacer"></view>
+  <view class="bottom-bar">
+    <button class="btn btn-block" bindtap="onSubmit" disabled="{{submitting || uploading || prechecking}}">
+      {{submitting ? '提交中…' : (prechecking ? 'AI 预审中…' : (editing ? '保存修改' : '提交审核'))}}
+    </button>
+    <view wx:if="{{cooldownLeft > 0}}" class="t-muted mt-8 text-center">请等待 {{cooldownLeft}} 秒后再提交</view>
+  </view>
+
+  <!-- 建筑选择弹层：可拖动（跟手 + snap points），搜索 + 按类型分组 -->
+  <view wx:if="{{buildingPickerOpen}}" class="sheet-mask" bindtap="onSheetMaskTap">
+    <view class="sheet" catchtap="noop"
+      style="height: {{sheetPx}}px; transform: translateY({{sheetY}}px); {{sheetDragging ? '' : 'transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);'}}">
+      <view class="sheet-grabber" bindtouchstart="onSheetStart" bindtouchmove="onSheetMove"
+        bindtouchend="onSheetGrabberEnd" bindtouchcancel="onSheetEnd">
+        <view class="sheet-grabber-bar"></view>
+      </view>
+      <view class="sheet-draghead" bindtouchstart="onSheetStart" bindtouchmove="onSheetMove"
+        bindtouchend="onSheetEnd" bindtouchcancel="onSheetEnd">
+        <view class="sheet-head row-between">
+          <text class="t-title">关联建筑</text>
+          <text class="t-muted" catchtap="onCloseBuilding">关闭</text>
+        </view>
+        <view class="sheet-search">
+          <input class="input" value="{{buildingKeyword}}" placeholder="搜索建筑名称或类型"
+            bindinput="onBuildingKeyword" />
+        </view>
+      </view>
+      <scroll-view class="sheet-body" scroll-y bindscroll="onSheetScroll"
+        bindtouchstart="onSheetBodyStart" bindtouchmove="onSheetBodyMove"
+        bindtouchend="onSheetBodyEnd" bindtouchcancel="onSheetBodyEnd">
+        <view wx:if="{{!buildingGroups.length}}" class="empty">没有找到「{{buildingKeyword}}」</view>
+        <view wx:for="{{buildingGroups}}" wx:for-item="group" wx:key="name" class="sheet-group">
+          <view class="sheet-group-title">{{group.name}}</view>
+          <view wx:for="{{group.items}}" wx:for-item="item" wx:key="buildingId"
+            class="sheet-item {{item.buildingId === buildingId ? 'sheet-item-on' : ''}}"
+            data-id="{{item.buildingId}}" bindtap="onPickBuilding">
+            <text class="flex-1 t-ellipsis">{{item.name}}</text>
+            <text wx:if="{{item.buildingId === buildingId}}" class="t-muted">已选</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 话题选择弹层：同样可拖动 -->
+  <view wx:if="{{topicPickerOpen}}" class="sheet-mask" bindtap="onSheetMaskTap">
+    <view class="sheet" catchtap="noop"
+      style="height: {{sheetPx}}px; transform: translateY({{sheetY}}px); {{sheetDragging ? '' : 'transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);'}}">
+      <view class="sheet-grabber" bindtouchstart="onSheetStart" bindtouchmove="onSheetMove"
+        bindtouchend="onSheetGrabberEnd" bindtouchcancel="onSheetEnd">
+        <view class="sheet-grabber-bar"></view>
+      </view>
+      <view class="sheet-draghead" bindtouchstart="onSheetStart" bindtouchmove="onSheetMove"
+        bindtouchend="onSheetEnd" bindtouchcancel="onSheetEnd">
+        <view class="sheet-head row-between">
+          <text class="t-title">选择话题</text>
+          <text class="t-muted" catchtap="onCloseTopic">完成</text>
+        </view>
+        <view class="sheet-search">
+          <input class="input" value="{{topicKeyword}}" placeholder="搜索话题"
+            bindinput="onTopicKeyword" />
+        </view>
+      </view>
+      <scroll-view class="sheet-body" scroll-y bindscroll="onSheetScroll"
+        bindtouchstart="onSheetBodyStart" bindtouchmove="onSheetBodyMove"
+        bindtouchend="onSheetBodyEnd" bindtouchcancel="onSheetBodyEnd">
+        <view wx:if="{{!topicGroups.length}}" class="empty">没有找到「{{topicKeyword}}」</view>
+        <view wx:for="{{topicGroups}}" wx:for-item="group" wx:key="name" class="sheet-group">
+          <view class="sheet-group-title">{{group.name}}</view>
+          <view class="sheet-topic-row">
+            <view wx:for="{{group.items}}" wx:for-item="item" wx:key="id"
+              class="chip {{item.selected ? 'chip-active' : ''}}"
+              data-name="{{item.name}}" bindtap="onToggleTopic">#{{item.name}}</view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,75 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="loading">正在加载…</view>
+
+  <view wx:else class="page-pad">
+    <view class="notice mb-24">
+      {{buildingId ? '保存后会生成一个新版本，旧版本自动截止，历史帖子不受影响。' : '新建建筑：填好名称、类型、板块和轮廓即可。'}}
+      学校：{{schoolName}}
+    </view>
+    <view wx:if="{{error}}" class="notice notice-warn mb-24">{{error}}</view>
+
+    <view class="field">
+      <view class="field-label">建筑名称</view>
+      <input class="input" value="{{name}}" placeholder="例如 第一食堂" data-field="name" bindinput="onField" />
+    </view>
+
+    <view class="row gap-12">
+      <view class="field flex-1">
+        <view class="field-label">类型</view>
+        <picker mode="selector" range="{{typeNames}}" value="{{typeIndex}}" bindchange="onTypeChange">
+          <view class="input row-between">
+            <text>{{typeNames[typeIndex] || '请选择'}}</text>
+            <text class="t-muted">选择</text>
+          </view>
+        </picker>
+      </view>
+      <view class="field flex-1">
+        <view class="field-label">编号（可留空）</view>
+        <input class="input" value="{{code}}" placeholder="留空自动生成" data-field="code" bindinput="onField" />
+      </view>
+    </view>
+
+    <view class="field">
+      <view class="field-label">板块（可多选，没有的板块在地图面板里显示「前面的区域以后再来探索吧」）</view>
+      <view class="row gap-12 be-wrap">
+        <view wx:for="{{sectionOptions}}" wx:for-item="option" wx:key="key"
+          class="chip {{option.selected ? 'chip-active' : ''}}"
+          data-key="{{option.key}}" bindtap="onToggleSection">{{option.name}}</view>
+      </view>
+      <view class="row gap-12 mt-12">
+        <input class="input flex-1" value="{{customSection}}" placeholder="自定义板块标识，例如 sport"
+          bindinput="onCustomSection" />
+        <button class="btn btn-sm btn-ghost" bindtap="onAddCustomSection">添加</button>
+      </view>
+    </view>
+
+    <view class="field">
+      <view class="field-label">简介（可选）</view>
+      <textarea class="textarea be-short" value="{{description}}" placeholder="这栋楼里有什么、开放时间等"
+        placeholder-style="line-height: 42rpx;" maxlength="500" data-field="description" bindinput="onField" />
+    </view>
+
+    <view class="field">
+      <view class="field-label">轮廓坐标（GCJ-02，顺序「经度, 纬度」）</view>
+      <textarea class="textarea be-outline" value="{{outlineText}}"
+        placeholder="可以粘贴 JSON：[[121.501,31.283],[121.502,31.283],[121.502,31.284]]&#10;也可以每行一个点：121.501,31.283"
+        placeholder-style="line-height: 36rpx;" bindinput="onOutlineInput" />
+      <view class="row gap-12 mt-12">
+        <button class="btn btn-sm btn-ghost flex-1" bindtap="onPasteOutline">从剪贴板粘贴</button>
+        <button class="btn btn-sm btn-ghost flex-1" bindtap="onCheckOutline">校验轮廓</button>
+      </view>
+      <view wx:if="{{outlineInfo}}" class="t-muted mt-8">{{outlineInfo}}</view>
+      <view class="t-muted mt-8">坐标必须是 GCJ-02（微信 map 组件用的坐标系）。</view>
+    </view>
+
+    <view class="field">
+      <view class="field-label">变更说明（可选）</view>
+      <input class="input" value="{{changeNote}}" placeholder="例如 水果店改成蛋糕店" data-field="changeNote"
+        bindinput="onField" />
+    </view>
+
+    <button class="btn btn-block" bindtap="onSave" disabled="{{saving}}">
+      {{saving ? '保存中…' : '保存'}}
+    </button>
+  </view>
+</view>

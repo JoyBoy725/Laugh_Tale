@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 620" width="880" height="620" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect width="880" height="620" fill="#ffffff"/>
+
+  <text x="40" y="42" font-size="18" font-weight="500" fill="#111111">校园功能地图 · 用户流程</text>
+  <text x="40" y="64" font-size="13" fill="#8c8c8c">主线：打开地图 → 点建筑 → 逛板块 → 发帖 → 过审 → 被看到</text>
+
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#8c8c8c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- 第一行：进入与浏览 -->
+  <text x="40" y="104" font-size="12" fill="#8c8c8c">一、进入与浏览</text>
+
+  <g>
+    <rect x="40" y="116" width="150" height="56" rx="8" fill="#f7f7f7" stroke="#d9d9d9" stroke-width="0.5"/>
+    <text x="115" y="138" font-size="14" font-weight="500" fill="#111111" text-anchor="middle" dominant-baseline="central">打开小程序</text>
+    <text x="115" y="156" font-size="12" fill="#8c8c8c" text-anchor="middle" dominant-baseline="central">微信登录</text>
+  </g>
+  <line x1="190" y1="144" x2="232" y2="144" stroke="#8c8c8c" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <g>
+    <rect x="236" y="116" width="150" height="56" rx="8" fill="#f7f7f7" stroke="#d9d9d9" stroke-width="0.5"/>
+    <text x="311" y="138" font-size="14" font-weight="500" fill="#111111" text-anchor="middle" dominant-baseline="central">地图页</text>
+    <text x="311" y="156" font-size="12" fill="#8c8c8c" text-anchor="middle" dominant-baseline="central">选学校 / 看建筑轮廓</text>
+  </g>
+  <line x1="386" y1="144" x2="428" y2="144" stroke="#8c8c8c" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <g>
+    <rect x="432" y="116" width="150" height="56" rx="8" fill="#f7f7f7" stroke="#d9d9d9" stroke-width="0.5"/>
+    <text x="507" y="138" font-size="14" font-weight="500" fill="#111111" text-anchor="middle" dominant-baseline="central">点一栋建筑</text>
+    <text x="507" y="156" font-size="12" fill="#8c8c8c" text-anchor="middle" dominant-baseline="central">弹出板块面板</text>
+  </g>
+  <line x1="582" y1="144" x2="624" y2="144" stroke="#8c8c8c" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <g>
+    <rect x="628" y="116" width="212" height="56" rx="8" fill="#f7f7f7" stroke="#d9d9d9" stroke-width="0.5"/>
+    <text x="734" y="138" font-size="14" font-weight="500" fill="#111111" text-anchor="middle" dominant-baseline="central">板块内横向切换</text>
+    <text x="734" y="156" font-size="12" fill="#8c8c8c" text-anchor="middle" dominant-baseline="central">美食 / 学习 / 行政 / 生活 / 详情</text>
+  </g>
+
+  <!-- 第二行：两条分支 -->
+  <line x1="734" y1="172" x2="734" y2="212" stroke="#8c8c8c" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <text x="40" y="236" font-size="12" fill="#8c8c8c">二、两条分支：看（消费） / 发（生产）</text>
+
+  <g>
+    <rect x="40" y="248" width="370" height="132" rx="12" fill="#ffffff" stroke="#d9d9d9" stroke-width="0.5"/>
+    <text x="60" y="274" font-size="13" font-weight="500" fill="#111111">看：消费别人的经验</text>
+
+    <rect x="60" y="288" width="150" height="44" rx="8" fill="#f7f7f7" stroke="#d9d9d9" stroke-width="0.5"/>
+    <text x="135" y="310" font-size="13" fill="#111111" text-anchor="middle" dominant-baseline="central">帖子流</text>
+
+    <line x1="210" y1="310" x2="240" y2="310" stroke="#8c8c8c" stroke-width="1.5" marker-end="url(#ah)"/>
+
+    <rect x="244" y="288" width="146" height="44" rx="8" fill="#f7f7f7" stroke="#d9d9d9" stroke-width="0.5"/>
+    <text x="317" y="310" font-size="13" fill="#111111" text-anchor="middle" dominant-baseline="central">帖子详情</text>
+
+    <text x="60" y="356" font-size="12" fill="#8c8c8c">点赞 · 收藏 · 评论 · 关注 · 举报 · 拉黑</text>
+  </g>
+
+  <g>
+    <rect x="470" y="248" width="370" height="132" rx="12" fill="#ffffff" stroke="#d9d9d9" stroke-width="0.5"/>
+    <text x="490" y="274" font-size="13" font-weight="500" fill="#111111">发：生产自己的经验</text>
+
+    <rect x="490" y="288" width="150" height="44" rx="8" fill="#f7f7f7" stroke="#d9d9d9" stroke-width="0.5"/>
+    <text x="565" y="310" font-size="13" fill="#111111" text-anchor="middle" dominant-baseline="central">写帖子</text>
+
+    <line x1="640" y1="310" x2="670" y2="310" stroke="#8c8c8c" stroke-width="1.5" marker-end="url(#ah)"/>
+
+    <rect x="674" y="288" width="146" height="44" rx="8" fill="#f7f7f7" stroke="#d9d9d9" stroke-width="0.5"/>
+    <text x="747" y="310" font-size="13" fill="#111111" text-anchor="middle" dominant-baseline="central">提交审核</text>
+
+    <text x="490" y="356" font-size="12" fill="#8c8c8c">可选：挂赏金 · 加话题标签 · 配图 · AI 预审建议</text>
+  </g>
+
+  <!-- 第三行：审核 -->
+  <line x1="747" y1="332" x2="747" y2="404" stroke="#8c8c8c" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <text x="40" y="428" font-size="12" fill="#8c8c8c">三、内容审核：先审后发（帖子） / 先发后审（评论）</text>
+
+  <g>
+    <rect x="40" y="440" width="370" height="140" rx="12" fill="#ffffff" stroke="#d9d9d9" stroke-width="0.5"/>
+    <text x="60" y="466" font-size="13" font-weight="500" fill="#111111">帖子：先审后发</text>
+
+    <rect x="60" y="480" width="96" height="44" rx="8" fill="#f7f7f7" stroke="#d9d9d9" stroke-width="0.5"/>
+    <text x="108" y="502" font-size="13" fill="#111111" text-anchor="middle" dominant-baseline="central">待审</text>
+    <line x1="156" y1="502" x2="182" y2="502" stroke="#8c8c8c" stroke-width="1.5" marker-end="url(#ah)"/>
+
+    <rect x="186" y="480" width="96" height="44" rx="8" fill="#f7f7f7" stroke="#d9d9d9" stroke-width="0.5"/>
+    <text x="234" y="502" font-size="13" fill="#111111" text-anchor="middle" dominant-baseline="central">审查员</text>
+    <line x1="282" y1="502" x2="308" y2="502" stroke="#8c8c8c" stroke-width="1.5" marker-end="url(#ah)"/>
+
+    <rect x="312" y="480" width="78" height="44" rx="8" fill="#f7f7f7" stroke="#d9d9d9" stroke-width="0.5"/>
+    <text x="351" y="502" font-size="13" fill="#111111" text-anchor="middle" dominant-baseline="central">通过</text>
+
+    <text x="60" y="548" font-size="12" fill="#8c8c8c">过审后正文不能再改 · 驳回带理由</text>
+    <text x="60" y="566" font-size="12" fill="#8c8c8c">AI 不确定的移交人工 · 缺建筑由 AI 建议归属</text>
+  </g>
+
+  <g>
+    <rect x="470" y="440" width="370" height="140" rx="12" fill="#ffffff" stroke="#d9d9d9" stroke-width="0.5"/>
+    <text x="490" y="466" font-size="13" font-weight="500" fill="#111111">评论：先发后审（三层防线）</text>
+
+    <rect x="490" y="480" width="96" height="44" rx="8" fill="#f7f7f7" stroke="#d9d9d9" stroke-width="0.5"/>
+    <text x="538" y="502" font-size="13" fill="#111111" text-anchor="middle" dominant-baseline="central">敏感词</text>
+    <line x1="586" y1="502" x2="612" y2="502" stroke="#8c8c8c" stroke-width="1.5" marker-end="url(#ah)"/>
+
+    <rect x="616" y="480" width="96" height="44" rx="8" fill="#f7f7f7" stroke="#d9d9d9" stroke-width="0.5"/>
+    <text x="664" y="502" font-size="13" fill="#111111" text-anchor="middle" dominant-baseline="central">AI 抽检</text>
+    <line x1="712" y1="502" x2="738" y2="502" stroke="#8c8c8c" stroke-width="1.5" marker-end="url(#ah)"/>
+
+    <rect x="742" y="480" width="78" height="44" rx="8" fill="#f7f7f7" stroke="#d9d9d9" stroke-width="0.5"/>
+    <text x="781" y="502" font-size="13" fill="#111111" text-anchor="middle" dominant-baseline="central">举报</text>
+
+    <text x="490" y="548" font-size="12" fill="#8c8c8c">拦截词拒发 · 可疑词放行但进抽检队列</text>
+    <text x="490" y="566" font-size="12" fill="#8c8c8c">AI 只给结论，删不删由人定</text>
+  </g>
+
+  <text x="40" y="604" font-size="12" fill="#8c8c8c">权限边界在数据库层（RLS 策略 + SECURITY DEFINER 函数），绕过前端也改不了别人的数据</text>
+</svg>

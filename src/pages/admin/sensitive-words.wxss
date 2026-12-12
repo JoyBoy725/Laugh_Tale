@@ -1,0 +1,45 @@
+.sw-head {
+  padding: 24rpx 24rpx 20rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.sw-levels {
+  flex-wrap: wrap;
+}
+
+.sw-section {
+  padding: 24rpx;
+}
+
+.sw-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+}
+
+/* 一行一个词：左词右操作，词太长时省略号截断 */
+.sw-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.sw-item:last-child {
+  border-bottom: none;
+}
+
+.sw-word {
+  flex: 1;
+  min-width: 0;
+  font-size: 30rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sw-del {
+  color: var(--warn);
+}

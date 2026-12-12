@@ -1,0 +1,47 @@
+.me-head {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding: 32rpx 28rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.me-avatar-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-2);
+  font-size: 36rpx;
+  font-weight: 600;
+}
+
+.me-edit-entry {
+  padding: 8rpx 0;
+}
+
+.me-group {
+  margin-top: 16rpx;
+}
+
+.me-group-title {
+  padding: 16rpx 28rpx 8rpx;
+  color: var(--text-3);
+  font-size: 22rpx;
+}
+
+.me-arrow {
+  flex-shrink: 0;
+  margin-left: 16rpx;
+  font-size: 32rpx;
+}
+
+/* 未读消息数：反色小标签 */
+.me-badge {
+  background-color: var(--warn);
+  color: #ffffff;
+}
+
+.me-uid {
+  padding: 0 28rpx 40rpx;
+  word-break: break-all;
+}

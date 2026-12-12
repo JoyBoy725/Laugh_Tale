@@ -1,0 +1,128 @@
+<view class="page">
+  <view class="row follow-tabs">
+    <view class="follow-tab {{tab === 'following' ? 'follow-tab-active' : ''}}" data-tab="following" bindtap="onTab">
+      我关注的 {{followingAll.length}}
+    </view>
+    <view class="follow-tab {{tab === 'followers' ? 'follow-tab-active' : ''}}" data-tab="followers" bindtap="onTab">
+      关注我的 {{followersAll.length}}
+    </view>
+    <view class="follow-tab {{tab === 'blocks' ? 'follow-tab-active' : ''}}" data-tab="blocks" bindtap="onTab">
+      黑名单 {{blocksAll.length}}
+    </view>
+  </view>
+
+  <!-- 搜索：按昵称或备注过滤。黑名单里没有备注，只按昵称搜。 -->
+  <view class="follow-search">
+    <input class="input input-me follow-search-input" value="{{keyword}}"
+      placeholder="{{tab === 'blocks' ? '搜索昵称' : '搜索昵称或备注'}}"
+      bindinput="onKeyword" />
+    <text wx:if="{{keyword}}" class="follow-search-clear" bindtap="onClearKeyword">清除</text>
+  </view>
+
+  <view wx:if="{{error}}" class="notice notice-warn">{{error}}</view>
+
+  <block wx:if="{{tab === 'following'}}">
+    <view wx:if="{{!following.length && !loading}}" class="empty">
+      {{keyword ? '没有匹配的用户' : '还没有关注任何人'}}
+    </view>
+
+    <view wx:for="{{following}}" wx:for-item="item" wx:for-index="index" wx:key="ownerId"
+      class="follow-row">
+      <view class="follow-actions">
+        <view class="follow-action follow-action-special" data-index="{{index}}" bindtap="onToggleSpecial">
+          {{item.isSpecial ? '取消特别关注' : '特别关注'}}
+        </view>
+        <view class="follow-action follow-action-danger" data-index="{{index}}" bindtap="onUnfollow">
+          取消关注
+        </view>
+      </view>
+
+      <view class="follow-main {{item.dragging ? 'follow-main-dragging' : ''}}" style="transform: translateX({{item.offsetX}}rpx);"
+        data-index="{{index}}"
+        bindtap="onRowTap"
+        bindtouchstart="onSwipeStart" bindtouchmove="onSwipeMove" bindtouchend="onSwipeEnd" bindtouchcancel="onSwipeEnd">
+        <view class="row gap-12 flex-1">
+          <image wx:if="{{item.avatarUrl}}" class="avatar" src="{{item.avatarUrl}}" mode="aspectFill"
+            data-id="{{item.ownerId}}" catchtap="onOpenUser" />
+          <view wx:else class="avatar follow-avatar-text" data-id="{{item.ownerId}}" catchtap="onOpenUser">{{item.initial}}</view>
+          <view class="flex-1">
+            <view class="row gap-8">
+              <text class="t-body follow-name" data-id="{{item.ownerId}}" catchtap="onOpenUser">{{item.displayName}}</text>
+              <text wx:if="{{item.isSpecial}}" class="chip chip-solid">特别关注</text>
+              <text wx:if="{{item.roleName}}" class="badge">{{item.roleName}}</text>
+            </view>
+            <view wx:if="{{item.hasRemark}}" class="t-muted mt-8">昵称：{{item.ownerName}}</view>
+            <view wx:if="{{item.signature}}" class="t-sub mt-8 t-ellipsis">{{item.signature}}</view>
+            <view class="t-muted mt-8">关注于 {{item.timeText}}</view>
+          </view>
+        </view>
+        <view class="follow-remark-btn" data-index="{{index}}" catchtap="onOpenRemark">修改备注</view>
+      </view>
+    </view>
+
+    <view wx:if="{{following.length && !loading}}" class="follow-hint">左滑一行可以设特别关注或取消关注</view>
+  </block>
+
+  <block wx:elif="{{tab === 'followers'}}">
+    <view wx:if="{{!followers.length && !loading}}" class="empty">
+      {{keyword ? '没有匹配的用户' : '还没有人关注你'}}
+    </view>
+    <view wx:for="{{followers}}" wx:for-item="item" wx:key="ownerId" class="list-item">
+      <view class="row gap-12">
+        <image wx:if="{{item.avatarUrl}}" class="avatar" src="{{item.avatarUrl}}" mode="aspectFill"
+          data-id="{{item.ownerId}}" catchtap="onOpenUser" />
+        <view wx:else class="avatar follow-avatar-text" data-id="{{item.ownerId}}" catchtap="onOpenUser">{{item.initial}}</view>
+        <view class="flex-1">
+          <view class="row gap-8">
+            <text class="t-body follow-name" data-id="{{item.ownerId}}" catchtap="onOpenUser">{{item.ownerName}}</text>
+            <text wx:if="{{item.roleName}}" class="badge">{{item.roleName}}</text>
+          </view>
+          <view wx:if="{{item.signature}}" class="t-sub mt-8 t-ellipsis">{{item.signature}}</view>
+          <view class="t-muted mt-8">关注你于 {{item.timeText}}</view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 黑名单：拉黑后对方的帖子和评论会被数据库策略过滤掉，用户空间里也看不到内容，
+       所以取消拉黑的入口必须常驻在这里。 -->
+  <block wx:else>
+    <view wx:if="{{!blocks.length && !loading}}" class="empty">
+      {{keyword ? '没有匹配的用户' : '黑名单是空的'}}
+    </view>
+    <view wx:for="{{blocks}}" wx:for-item="item" wx:key="ownerId" class="list-item row gap-12">
+      <image wx:if="{{item.avatarUrl}}" class="avatar" src="{{item.avatarUrl}}" mode="aspectFill"
+        data-id="{{item.ownerId}}" catchtap="onOpenUser" />
+      <view wx:else class="avatar follow-avatar-text" data-id="{{item.ownerId}}" catchtap="onOpenUser">{{item.initial}}</view>
+      <view class="flex-1">
+        <view class="row gap-8">
+          <text class="t-body follow-name" data-id="{{item.ownerId}}" catchtap="onOpenUser">{{item.displayName}}</text>
+          <text wx:if="{{item.roleName}}" class="badge">{{item.roleName}}</text>
+        </view>
+        <view wx:if="{{item.signature}}" class="t-sub mt-8 t-ellipsis">{{item.signature}}</view>
+        <view class="t-muted mt-8">拉黑于 {{item.timeText}}</view>
+      </view>
+      <view class="follow-unblock-btn" data-id="{{item.ownerId}}" catchtap="onUnblock">取消拉黑</view>
+    </view>
+    <view wx:if="{{blocks.length && !loading}}" class="follow-hint">移出黑名单后能重新看到对方的帖子和评论，但之前的关注不会恢复</view>
+  </block>
+
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+
+  <!-- 备注编辑弹层 -->
+  <view wx:if="{{remarkOpen}}" class="follow-mask" bindtap="onCloseRemark">
+    <view class="follow-dialog" catchtap="noop">
+      <view class="t-title">修改备注</view>
+      <view class="t-muted mt-8">给「{{remarkName}}」起一个只有你看得到的名字</view>
+      <input class="input input-me mt-16" value="{{remarkValue}}" placeholder="留空表示清除备注"
+        maxlength="20" focus="{{true}}" bindinput="onRemarkInput" />
+      <view wx:if="{{remarkError}}" class="notice notice-warn mt-16">{{remarkError}}</view>
+      <view class="row gap-12 mt-16">
+        <button class="btn btn-ghost flex-1" bindtap="onCloseRemark" disabled="{{remarkSaving}}">取消</button>
+        <button class="btn flex-1" bindtap="onSaveRemark" disabled="{{remarkSaving}}">
+          {{remarkSaving ? '保存中…' : '保存'}}
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

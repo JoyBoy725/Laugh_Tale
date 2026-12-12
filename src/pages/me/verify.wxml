@@ -1,0 +1,80 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="loading">正在加载…</view>
+
+  <view wx:else class="page-pad">
+    <view class="card mb-24">
+      <view class="row-between">
+        <text class="t-body">当前状态</text>
+        <text class="chip {{verified ? 'chip-ok' : 'chip-warn'}}">{{verified ? '已认证' : '未认证'}}</text>
+      </view>
+      <block wx:if="{{verified}}">
+        <view class="t-sub mt-12">邮箱：{{eduEmail}}</view>
+        <view class="t-sub mt-8">学校：{{schoolName || '未绑定'}}</view>
+        <view wx:if="{{verifiedAtText}}" class="t-muted mt-8">认证时间：{{verifiedAtText}}</view>
+      </block>
+      <view wx:else class="t-sub mt-12">认证后会绑定你的学校。查看外校时仍然可以浏览，但发帖只能发在「校外」板块。</view>
+    </view>
+
+    <view wx:if="{{error}}" class="notice notice-warn mb-24">{{error}}</view>
+
+    <view class="field">
+      <view class="field-label">校园邮箱</view>
+      <input class="input input-me" value="{{email}}" placeholder="例如 学号@xxx.edu.cn" bindinput="onEmail" />
+    </view>
+
+    <view class="field">
+      <view class="field-label">所属学校</view>
+      <view class="input input-me row-between" bindtap="onOpenSchool">
+        <text class="{{schoolName ? '' : 't-muted'}}">{{schoolName || '请选择'}}</text>
+        <text class="t-muted">选择</text>
+      </view>
+    </view>
+
+    <block wx:if="{{step === 'input'}}">
+      <button class="btn btn-block" bindtap="onSend" disabled="{{sending}}">
+        {{sending ? '发送中…' : '发送验证码'}}
+      </button>
+      <view class="t-muted mt-12">验证码由平台发到上面填写的邮箱，同一邮箱每分钟只能发一次。如果一直收不到，可能是学校邮箱拦截了平台发信，需要换邮箱或联系开发者。</view>
+    </block>
+
+    <block wx:else>
+      <view class="field">
+        <view class="field-label">验证码</view>
+        <input class="input input-me" value="{{code}}" placeholder="输入邮箱里收到的验证码" bindinput="onCode" />
+      </view>
+      <button class="btn btn-block" bindtap="onSubmit" disabled="{{submitting}}">
+        {{submitting ? '正在校验并绑定…' : '校验并绑定'}}
+      </button>
+      <view class="row-between mt-16">
+        <text class="t-muted verify-link" bindtap="onChangeEmail">换个邮箱</text>
+        <text class="t-muted verify-link" bindtap="onResend">
+          {{countdown > 0 ? countdown + ' 秒后可重发' : '重新发送'}}
+        </text>
+      </view>
+    </block>
+  </view>
+
+  <!-- 学校选择：向上弹出，带搜索栏。学校数量多时不必翻长列表 -->
+  <view wx:if="{{schoolOpen}}" class="verify-mask" bindtap="onCloseSchool">
+    <view class="verify-sheet" catchtap="noop">
+      <view class="verify-sheet-head">
+        <view class="verify-sheet-title">选择学校</view>
+        <text class="t-muted verify-sheet-close" bindtap="onCloseSchool">关闭</text>
+      </view>
+      <input class="input input-me verify-search" value="{{schoolKeyword}}" placeholder="搜索学校名称或城市"
+        focus="{{true}}" bindinput="onSchoolKeyword" />
+      <scroll-view scroll-y class="verify-school-list">
+        <view wx:if="{{!schoolOptions.length}}" class="empty">前面的区域以后再来探索吧</view>
+        <view wx:for="{{schoolOptions}}" wx:for-item="item" wx:key="id"
+          class="verify-school-item {{item.id === schoolId ? 'verify-school-item-active' : ''}}"
+          data-id="{{item.id}}" bindtap="onPickSchool">
+          <view class="flex-1">
+            <view class="t-body">{{item.name}}</view>
+            <view wx:if="{{item.city}}" class="t-muted mt-8">{{item.city}}</view>
+          </view>
+          <text wx:if="{{item.id === schoolId}}" class="t-muted">已选</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

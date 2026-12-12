@@ -1,0 +1,15 @@
+.be-wrap {
+  flex-wrap: wrap;
+}
+
+.be-short {
+  min-height: 140rpx;
+}
+
+.be-outline {
+  min-height: 260rpx;
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 24rpx;
+  /* 24rpx × 1.5 = 36rpx，和 WXML 里 placeholder-style 的行高保持一致，两层首行才对齐 */
+  line-height: 36rpx;
+}

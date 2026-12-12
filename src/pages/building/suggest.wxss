@@ -1,0 +1,9 @@
+.bs-target {
+  font-size: 30rpx;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.mt-24 {
+  margin-top: 24rpx;
+}

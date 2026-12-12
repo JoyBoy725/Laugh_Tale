@@ -1,0 +1,21 @@
+/* 搜索框高度由 app.wxss 的 .input 给（88rpx）。
+   不要在这里补 padding-top / padding-bottom：宿主一旦留上下 padding，wx-input 内层
+   （min-height: 1.4rem）会比内容区高，溢出被裁，占位符和空值光标又会偏移。 */
+
+.switch-arrow {
+  flex-shrink: 0;
+  margin-left: 16rpx;
+  font-size: 32rpx;
+}
+
+.locate-card {
+  padding: 20rpx 24rpx;
+  border: 1rpx solid var(--line);
+  border-radius: 6rpx;
+  background-color: var(--bg-soft);
+}
+
+.locate-btn {
+  flex-shrink: 0;
+  margin-left: 20rpx;
+}

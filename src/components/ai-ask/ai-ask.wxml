@@ -1,0 +1,66 @@
+<view class="ai-ask">
+  <view class="ai-bar row" bindtap="onExpand">
+    <text class="ai-badge">AI</text>
+    <!-- 热搜轮播：点话题会把话题写进输入框的 placeholder 再展开（不填实体字，用户不用先删）。
+         swiper 的 circular 在不足 3 条时会跳帧，所以只有一条时退化成静态文字。 -->
+    <swiper wx:if="{{hints.length > 2}}" class="flex-1 ai-hints" vertical circular
+      interval="3600" duration="420"
+      autoplay="{{pageVisible && !expanded}}">
+      <swiper-item wx:for="{{hints}}" wx:key="key" class="ai-hint-item">
+        <view class="ai-hint-line {{item.kind === 'topic' ? '' : 'ai-hint-line-default'}}"
+          catchtap="onTapHint" data-kind="{{item.kind}}" data-text="{{item.label}}">
+          <text wx:if="{{item.kind === 'topic'}}" class="ai-hint-tag">热搜</text>
+          <text class="t-ellipsis ai-hint-text">{{item.label}}</text>
+          <text wx:if="{{item.kind === 'topic'}}" class="ai-hint-count">{{item.count}} 帖</text>
+        </view>
+      </swiper-item>
+    </swiper>
+    <view wx:else class="flex-1 ai-hint-line {{hints[0].kind === 'topic' ? '' : 'ai-hint-line-default'}}"
+      catchtap="onTapHint" data-kind="{{hints[0].kind}}" data-text="{{hints[0].label}}">
+      <text wx:if="{{hints[0].kind === 'topic'}}" class="ai-hint-tag">热搜</text>
+      <text class="t-ellipsis ai-hint-text">{{hints[0].label}}</text>
+      <text wx:if="{{hints[0].kind === 'topic'}}" class="ai-hint-count">{{hints[0].count}} 帖</text>
+    </view>
+    <text class="t-muted ai-toggle" catchtap="onCollapse" wx:if="{{expanded}}">收起</text>
+    <text class="t-muted ai-toggle" wx:else>展开</text>
+  </view>
+
+  <!-- 面板始终挂载：用 max-height 过渡做丝滑展开/收起，展开后消息区才可滚动 -->
+  <view class="ai-panel {{expanded ? 'ai-panel-open' : ''}}">
+    <view class="ai-panel-inner">
+    <scroll-view class="ai-messages" scroll-y scroll-into-view="{{scrollTo}}" scroll-with-animation
+      bindscroll="onScroll" bindtouchstart="onTouchStart" bindtouchend="onTouchEnd">
+      <view wx:if="{{!messages.length}}" class="ai-hint">
+        回答只基于站内已有的帖子和建筑信息，会给出可点击的来源。
+        <view class="ai-hint-tip">上滑可收起对话</view>
+      </view>
+      <view wx:for="{{messages}}" wx:for-item="msg" wx:for-index="mi" wx:key="id" id="m{{mi}}" class="ai-msg {{msg.role === 'user' ? 'ai-msg-user' : ''}}">
+        <text class="ai-role">{{msg.role === 'user' ? '我' : 'AI'}}</text>
+        <view class="ai-bubble">
+          <text wx:if="{{msg.role === 'assistant' && !msg.text && !msg.done}}" class="t-muted">正在检索并回答…</text>
+          <text wx:for="{{msg.segments}}" wx:for-item="seg" wx:for-index="si" wx:key="si"
+            class="{{seg.type === 'text' ? '' : 'ai-cite'}}"
+            data-type="{{seg.type}}" data-id="{{seg.id}}" bindtap="onTapCite">{{seg.text}}</text>
+          <view wx:if="{{msg.keywordsText}}" class="t-muted mt-8">检索词：{{msg.keywordsText}}</view>
+          <view wx:if="{{msg.sources.length}}" class="ai-sources mt-8">
+            <text class="t-muted">来源</text>
+            <text wx:for="{{msg.sources}}" wx:for-item="src" wx:key="key"
+              class="badge ai-source {{src.type === 'detail' ? 'ai-source-detail' : ''}}"
+              data-type="{{src.type}}" data-id="{{src.id}}" data-building="{{src.sub}}"
+              bindtap="onTapCite">{{src.type === 'detail' ? '详情 · ' : ''}}{{src.label}}</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+
+    <view wx:if="{{error}}" class="notice notice-warn">{{error}}</view>
+
+    <view class="ai-input-row">
+      <input class="input ai-input" value="{{input}}" placeholder="{{placeholder}}" bindinput="onInput"
+        bindconfirm="onSend" confirm-type="send" />
+      <button class="btn ai-send" bindtap="onSend" disabled="{{sending || !input}}">{{sending ? '发送中' : '发送'}}</button>
+      <button class="btn btn-ghost ai-clear" bindtap="onClear" disabled="{{!messages.length}}">清空</button>
+    </view>
+    </view>
+  </view>
+</view>

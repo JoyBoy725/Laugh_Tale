@@ -1,0 +1,29 @@
+.rp-chips {
+  padding: 16rpx 20rpx 8rpx;
+  white-space: nowrap;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.rp-chip {
+  margin-right: 16rpx;
+}
+
+/* 证据快照：灰底 + 左侧粗线，和普通正文区分开 */
+.rp-excerpt {
+  padding: 16rpx 20rpx;
+  border-left: 4rpx solid var(--line-strong);
+  background-color: var(--bg-soft);
+  word-break: break-word;
+}
+
+.rp-link {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 6rpx;
+}
+
+.rp-remove {
+  border-color: var(--warn);
+  background-color: var(--warn);
+  color: #ffffff;
+}

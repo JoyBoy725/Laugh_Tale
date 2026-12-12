@@ -1,0 +1,206 @@
+/* 整页改成纵向 flex：内容区独立滚动，底部输入条固定在下方。
+   键盘弹出时不靠系统推挤整页（adjust-position=false），而是给底栏加等高下边距。 */
+.detail-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.detail-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.detail-head {
+  padding: 24rpx 28rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.detail-tags {
+  flex-wrap: wrap;
+}
+
+.detail-content {
+  font-size: 28rpx;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* 昵称可点进用户空间：下划线 + 加大点击热区 */
+.detail-owner {
+  padding: 8rpx 0;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 6rpx;
+}
+
+.detail-images {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.detail-image {
+  width: 100%;
+  border-radius: 6rpx;
+  background-color: var(--bg-sunken);
+}
+
+.detail-bounty {
+  padding: 24rpx 28rpx;
+  border-bottom: 1rpx solid var(--line);
+  background-color: var(--bg-soft);
+}
+
+/* 互动行：跟帖子内容放在一起，用上边线与正文分开 */
+.detail-actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 24rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid var(--line);
+}
+
+.detail-action {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6rpx;
+  height: 64rpx;
+  padding: 0 22rpx;
+  border: 1rpx solid var(--line);
+  border-radius: 6rpx;
+  background-color: var(--bg);
+  color: var(--text-2);
+  font-size: 26rpx;
+}
+
+.detail-action-icon {
+  font-size: 24rpx;
+  line-height: 1;
+}
+
+.detail-action-on {
+  border-color: var(--accent);
+  background-color: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.detail-comments {
+  padding-bottom: 32rpx;
+}
+
+.detail-comments-title {
+  padding: 24rpx 28rpx 8rpx;
+  color: var(--text-2);
+  font-size: 24rpx;
+}
+
+.comment {
+  padding: 20rpx 28rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+
+/* 从消息提醒跳进来时，目标评论短暂描边提示一下 */
+.comment-focus {
+  box-shadow: inset 6rpx 0 0 var(--accent);
+}
+
+.reply-focus {
+  box-shadow: inset 6rpx 0 0 var(--accent);
+}
+
+.comment-btn {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6rpx;
+  height: 48rpx;
+  padding: 0 16rpx;
+  border: 1rpx solid var(--line);
+  border-radius: 6rpx;
+  background-color: var(--bg);
+  color: var(--text-2);
+  font-size: 22rpx;
+}
+
+.comment-btn-icon {
+  font-size: 20rpx;
+  line-height: 1;
+}
+
+.comment-btn-on {
+  border-color: var(--accent);
+  background-color: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.reply {
+  margin-top: 16rpx;
+  padding: 16rpx 20rpx;
+  border-left: 2rpx solid var(--line);
+  background-color: var(--bg-soft);
+}
+
+/* @ 对象：可点进对方用户空间。灰色前缀，和正文区分开但不过分抢眼。 */
+.reply-at {
+  margin-right: 8rpx;
+  color: var(--text-3);
+}
+
+/* 底部输入条：不再 position:fixed，作为 flex 容器最后一项常驻 */
+.detail-bar {
+  flex: none;
+  padding: 16rpx 28rpx calc(16rpx + env(safe-area-inset-bottom));
+  background-color: var(--bg);
+  border-top: 1rpx solid var(--line);
+}
+
+/* 输入框占满剩余空间，发送按钮固定窄宽度 */
+.detail-comment-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12rpx;
+}
+
+/* 只留布局属性：高度由全局 .input 给（88rpx，与发送按钮等高）。
+   不要补 padding-top / padding-bottom：宿主一旦留上下 padding，wx-input 内层
+   （min-height: 1.4rem）会比内容区高，溢出被裁，占位符和空值光标又会偏移。 */
+.detail-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+}
+
+.detail-send {
+  flex: 0 0 140rpx;
+  width: 140rpx;
+  height: 88rpx;
+  padding: 0;
+  margin: 0;
+  font-size: 28rpx;
+  line-height: 88rpx;
+}
+
+/* 禁用态不能只降透明度：白字配浅底会彻底看不见 */
+.detail-send[disabled] {
+  opacity: 1;
+  border-color: var(--line);
+  background-color: var(--bg-sunken);
+  color: var(--text-3);
+}
+
+/* 字数提示：贴着输入行右下角，接近上限时转警示色 */
+.detail-input-count {
+  margin-top: 8rpx;
+  color: var(--text-3);
+  font-size: 20rpx;
+  text-align: right;
+}

@@ -1,0 +1,107 @@
+.bi-pad {
+  margin: 24rpx;
+}
+
+.bi-head {
+  position: relative;
+  padding: 32rpx 28rpx 28rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.bi-title {
+  padding-right: 180rpx;
+  font-size: 36rpx;
+  font-weight: 600;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+/* 价格：食堂菜品用；行政楼办公室、医院科室、实验器材没有价格就不显示 */
+.bi-price {
+  margin-top: 12rpx;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* 右上角按钮：补充 / 修改 */
+.bi-suggest {
+  position: absolute;
+  top: 32rpx;
+  right: 28rpx;
+  padding: 10rpx 20rpx;
+  border: 1rpx solid var(--line-strong);
+  border-radius: 6rpx;
+  font-size: 24rpx;
+  color: var(--text);
+  background-color: var(--bg);
+}
+
+/* 属性表：左标签右值，标签定宽 */
+.bi-attrs {
+  padding: 8rpx 28rpx;
+  border-bottom: 1rpx solid var(--line);
+  background-color: var(--bg-soft);
+}
+
+.bi-attr {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.bi-attr:last-child {
+  border-bottom: none;
+}
+
+.bi-attr-label {
+  width: 200rpx;
+  flex-shrink: 0;
+  font-size: 24rpx;
+  color: var(--text-3);
+}
+
+.bi-attr-value {
+  flex: 1;
+  min-width: 0;
+  font-size: 28rpx;
+  color: var(--text);
+  word-break: break-word;
+}
+
+/* 正文：保留换行 */
+.bi-content {
+  padding: 28rpx;
+  font-size: 28rpx;
+  line-height: 1.7;
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.bi-section {
+  padding: 28rpx;
+  border-top: 1rpx solid var(--line);
+}
+
+.bi-section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+}
+
+.bi-sug {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.bi-sug:last-child {
+  border-bottom: none;
+}
+
+.bi-sug-content {
+  white-space: pre-wrap;
+  word-break: break-word;
+}

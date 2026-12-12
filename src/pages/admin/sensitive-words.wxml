@@ -1,0 +1,40 @@
+<view class="page">
+  <view wx:if="{{!allowed && !loading}}" class="empty">只有开发者可以维护敏感词</view>
+
+  <block wx:else>
+    <view class="sw-head">
+      <view class="t-body">评论发布时实时匹配，命中「直接拒发」的词当场拒绝，命中「放行待抽检」的词正常发布但进抽检队列。</view>
+      <view class="t-muted mt-8">匹配前会先压掉空白，填「加微信」也能拦住「加 微 信」。词里不能带空格。</view>
+
+      <view class="field mt-16">
+        <view class="field-label">新增敏感词</view>
+        <input class="input" value="{{draft}}" placeholder="填一个词" bindinput="onDraft" />
+      </view>
+
+      <view class="row gap-8 sw-levels mt-12">
+        <view wx:for="{{levels}}" wx:for-item="item" wx:key="key"
+          class="chip {{item.key === level ? 'chip-active' : ''}}"
+          data-key="{{item.key}}" bindtap="onLevel">{{item.name}}</view>
+      </view>
+
+      <button class="btn mt-16" bindtap="onAdd" disabled="{{saving}}">添加</button>
+      <view wx:if="{{error}}" class="notice notice-warn mt-12">{{error}}</view>
+    </view>
+
+    <view class="sw-section">
+      <view class="sw-title">词表 {{words.length}} 条</view>
+      <view wx:if="{{!words.length && !loading}}" class="empty">词表还是空的</view>
+
+      <view wx:for="{{words}}" wx:for-item="item" wx:key="id" class="sw-item">
+        <view class="sw-word">{{item.word}}</view>
+        <view class="row gap-8">
+          <view class="chip {{item.isBlock ? 'chip-warn' : ''}}" data-id="{{item.id}}"
+            bindtap="onToggleLevel">{{item.levelName}}</view>
+          <view class="chip sw-del" data-id="{{item.id}}" bindtap="onRemove">删除</view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{loading}}" class="loading">加载中…</view>
+  </block>
+</view>

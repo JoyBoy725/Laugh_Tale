@@ -1,0 +1,22 @@
+.ab-top {
+  padding: 20rpx 28rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.ab-title {
+  padding: 20rpx 28rpx 8rpx;
+  color: var(--text-3);
+  font-size: 22rpx;
+}
+
+.ab-wrap {
+  flex-wrap: wrap;
+}
+
+.ab-outline {
+  min-height: 220rpx;
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 24rpx;
+  /* 24rpx × 1.5 = 36rpx，和 WXML 里 placeholder-style 的行高保持一致，两层首行才对齐 */
+  line-height: 36rpx;
+}

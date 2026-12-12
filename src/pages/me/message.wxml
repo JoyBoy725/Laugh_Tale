@@ -1,0 +1,29 @@
+<view class="page">
+  <view class="row-between msg-top">
+    <text class="t-muted">{{unread ? '未读 ' + unread + ' 条' : '全部已读'}}</text>
+    <text wx:if="{{unread}}" class="t-muted msg-clear" bindtap="onMarkAllRead">全部标为已读</text>
+  </view>
+
+  <view wx:if="{{error}}" class="notice notice-warn">{{error}}</view>
+
+  <view wx:if="{{!items.length && !loading}}" class="empty">还没有消息</view>
+
+  <view wx:for="{{items}}" wx:for-item="item" wx:key="id"
+    class="list-item msg-item {{item.unread ? 'msg-item-unread' : ''}}"
+    data-id="{{item.id}}" data-post="{{item.postId}}" data-comment="{{item.commentId}}"
+    bindtap="onTapItem">
+    <view class="row-between">
+      <view class="row gap-8">
+        <text wx:if="{{item.unread}}" class="msg-dot"></text>
+        <text class="t-body t-strong">{{item.actorName}}</text>
+        <text class="t-sub">{{item.kindText}}</text>
+      </view>
+      <text class="t-muted">{{item.timeText}}</text>
+    </view>
+    <view wx:if="{{item.commentText}}" class="t-body msg-comment mt-8">{{item.commentText}}</view>
+    <view class="t-muted mt-8 msg-post">《{{item.postTitle}}》</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+  <view wx:elif="{{!hasMore && items.length}}" class="loading">没有更多了</view>
+</view>

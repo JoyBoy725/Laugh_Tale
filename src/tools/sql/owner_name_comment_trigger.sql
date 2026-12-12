@@ -1,0 +1,25 @@
+-- ⚠️【已废弃 · 保留作历史记录】本文件原先定义 comment_before_write() 的第一版。
+--
+-- 为什么不再保留函数定义：
+--   comment_before_write() 在 4 个脚本里各定义过一次，是一条「每次加功能就覆盖一次」
+--   的链：owner_name_comment_trigger.sql（本文件，最老）→ comment_reply_to.sql
+--   （加 reply_to）→ sensitive_word.sql（加敏感词）→ comment_spot_check.sql（★最终版）。
+--
+--   关键陷阱：字典序上本文件（o 开头）和 sensitive_word.sql（s 开头）都排在
+--   comment_spot_check.sql（c 开头）**之后**。按文件名顺序执行时，这两个老版本
+--   会把最终版覆盖掉 —— 结果是评论抽检通道（app.spot_check）静默失效，
+--   审查员点抽检保存时报「审核标记不能修改」，且没有任何报错提示。
+--
+--   所以：函数的**唯一定义**放在 comment_spot_check.sql。
+--   本文件和 sensitive_word.sql 里的重复定义已删除。
+--
+-- 触发器本身（CREATE TRIGGER comment_before_write）统一在 03_core_triggers.sql，
+-- 这里也不重复建 —— 避免同一个触发器被两个文件各建一次。
+--
+-- 如果你要手工逐个执行增量脚本：务必让 comment_spot_check.sql **最后**跑。
+
+-- 当时这一版做的事（现已全部并入最终版）：
+--   INSERT 时 owner_name 一律由服务端按 owner_id 从个人资料解析，不信任客户端传值；
+--   校验 parent_id 指向的评论必须属于同一个 post_id；
+--   UPDATE 时只有昵称级联同步（app.cascade = 'on'）能改 owner_name，
+--   改 post_id / parent_id / owner_id / created_at 一律报错。

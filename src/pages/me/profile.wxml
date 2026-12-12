@@ -1,0 +1,48 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="loading">正在加载…</view>
+
+  <view wx:else>
+    <view class="profile-avatar-row">
+      <image wx:if="{{avatar}}" class="avatar avatar-lg" src="{{avatar}}" mode="aspectFill" />
+      <view wx:else class="avatar avatar-lg profile-avatar-text">{{avatarText}}</view>
+      <button class="btn btn-ghost btn-sm" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">选择头像</button>
+    </view>
+
+    <view class="page-pad">
+      <view class="field">
+        <view class="row-between">
+          <view class="field-label">昵称</view>
+          <text class="t-muted">{{nameCount}}/20</text>
+        </view>
+        <input class="input input-me" type="nickname" value="{{name}}" placeholder="填写昵称"
+          maxlength="20" bindblur="onNameBlur" bindinput="onName" />
+      </view>
+
+      <view class="field">
+        <view class="row-between">
+          <view class="field-label">个人签名</view>
+          <text class="t-muted">{{signatureCount}}/40</text>
+        </view>
+        <input class="input input-me" value="{{signature}}" placeholder="一句话介绍你自己"
+          maxlength="40" bindinput="onSignature" />
+      </view>
+
+      <view class="field">
+        <view class="row-between">
+          <view class="field-label">自我介绍</view>
+          <text class="t-muted">{{bioCount}}/200</text>
+        </view>
+        <textarea class="textarea profile-textarea" value="{{bio}}" placeholder="可以写院系、年级、常用建筑，或者你愿意分享的经验"
+          placeholder-style="line-height: 42rpx;" maxlength="200" bindinput="onBio" />
+      </view>
+
+      <view wx:if="{{error}}" class="notice notice-warn mb-16">{{error}}</view>
+
+      <view class="row gap-12">
+        <button class="btn btn-ghost flex-1" bindtap="onCancel" disabled="{{saving}}">取消</button>
+        <button class="btn flex-1" bindtap="onSave" disabled="{{saving}}">{{saving ? '保存中…' : '保存'}}</button>
+      </view>
+      <view class="t-muted mt-12">修改昵称会同步到你发过的全部帖子和评论。签名和自我介绍会展示在你的主页，方便别人了解你。</view>
+    </view>
+  </view>
+</view>

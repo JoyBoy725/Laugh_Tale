@@ -1,0 +1,71 @@
+{
+  "pages": [
+    "pages/map/index",
+    "pages/community/index",
+    "pages/me/index",
+    "pages/post/detail",
+    "pages/post/create",
+    "pages/bounty/hot",
+    "pages/school/switch",
+    "pages/building/item",
+    "pages/building/suggest",
+    "pages/me/posts",
+    "pages/me/collect",
+    "pages/me/follow",
+    "pages/me/message",
+    "pages/me/profile",
+    "pages/me/verify",
+    "pages/me/feedback",
+    "pages/me/achievement",
+    "pages/user/index",
+    "pages/review/index",
+    "pages/admin/buildings",
+    "pages/admin/building-edit",
+    "pages/admin/building-detail",
+    "pages/admin/detail-suggestions",
+    "pages/admin/feedback",
+    "pages/admin/reports",
+    "pages/admin/spot-check",
+    "pages/admin/sensitive-words",
+    "pages/admin/users"
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "校园功能地图",
+    "navigationBarBackgroundColor": "#ffffff",
+    "backgroundColor": "#ffffff",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#8c8c8c",
+    "selectedColor": "#111111",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/map/index",
+        "text": "地图"
+      },
+      {
+        "pagePath": "pages/community/index",
+        "text": "社区"
+      },
+      {
+        "pagePath": "pages/me/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "定位到你所在的学校或校区"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation"
+  ],
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

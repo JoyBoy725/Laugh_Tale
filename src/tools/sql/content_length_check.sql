@@ -1,0 +1,6 @@
+-- 字数上限的服务端兜底：前端 maxlength 只是输入体验，绕过前端也能写超长内容。
+-- 现有数据最长 title 16 / content 56 / comment 21，加约束不会失败。
+-- 单条执行（本工具一次只支持一条语句）：
+--   ALTER TABLE public.post    ADD CONSTRAINT post_title_len_chk    CHECK (char_length(title)   <= 60);
+--   ALTER TABLE public.post    ADD CONSTRAINT post_content_len_chk  CHECK (char_length(content) <= 500);
+--   ALTER TABLE public.comment ADD CONSTRAINT comment_content_len_chk CHECK (char_length(content) <= 300);

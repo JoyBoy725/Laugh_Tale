@@ -1,0 +1,6 @@
+<view class="login-panel">
+  <view class="t-title">登录后继续</view>
+  <view class="t-sub mt-8">使用微信登录即可浏览、发帖与互动</view>
+  <button class="btn btn-block mt-24" bindtap="onLogin" loading="{{loading}}" disabled="{{loading}}">微信一键登录</button>
+  <view wx:if="{{error}}" class="t-sub t-warn mt-12">{{error}}</view>
+</view>

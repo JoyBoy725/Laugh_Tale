@@ -1,0 +1,39 @@
+.msg-top {
+  padding: 20rpx 28rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.msg-clear {
+  padding: 8rpx 0 8rpx 24rpx;
+}
+
+.msg-item {
+  position: relative;
+}
+
+/* 未读：左侧加一道竖线，不靠底色区分（底色会和已读混在一起看不清） */
+.msg-item-unread {
+  box-shadow: inset 6rpx 0 0 var(--line-strong);
+}
+
+/* 未读红点 */
+.msg-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background-color: var(--warn);
+}
+
+/* 评论摘录：灰底，和通知正文区分开 */
+.msg-comment {
+  padding: 12rpx 16rpx;
+  border-radius: 6rpx;
+  background-color: var(--bg-soft);
+  color: var(--text-2);
+}
+
+.msg-post {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

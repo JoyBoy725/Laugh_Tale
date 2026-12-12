@@ -1,0 +1,36 @@
+<view wx:if="{{post}}" class="post-card" bindtap="onTap">
+  <view class="row-between">
+    <view class="row gap-8 pc-tags">
+      <text class="chip">{{post.sectionName}}</text>
+      <text wx:if="{{showBuilding && post.buildingName}}" class="chip" catchtap="onBuilding">{{post.buildingName}}</text>
+      <text wx:if="{{showSchool && post.schoolName}}" class="badge" catchtap="onSchool">{{post.schoolName}}</text>
+      <text wx:if="{{showStatus}}" class="chip {{post.isApproved ? 'chip-ok' : (post.isRejected ? 'chip-warn' : '')}}">{{post.statusName}}</text>
+      <text wx:if="{{post.hotPaid}}" class="chip chip-solid">热榜</text>
+    </view>
+    <text class="t-muted pc-time">{{post.timeText}}</text>
+  </view>
+
+  <view class="t-title mt-8">{{post.title}}</view>
+  <view wx:if="{{post.content && !hideContent}}" class="t-sub t-clamp2 mt-8">{{post.content}}</view>
+
+  <view wx:if="{{post.images.length}}" class="pc-thumbs mt-12">
+    <image wx:for="{{post.images}}" wx:for-item="img" wx:key="*this" class="pc-thumb" src="{{img}}" mode="aspectFill" lazy-load />
+  </view>
+
+  <view wx:if="{{post.hasTags}}" class="row gap-8 pc-tags mt-12">
+    <text wx:for="{{post.tags}}" wx:for-item="tag" wx:key="*this" class="badge">#{{tag}}</text>
+  </view>
+
+  <view class="row-between mt-12">
+    <view class="row gap-8 pc-tags">
+      <text class="t-muted pc-owner" catchtap="onOwner" data-id="{{post.ownerId}}">{{post.ownerName}}</text>
+      <text wx:if="{{post.hasBounty}}" class="chip chip-warn">赏金 ¥{{post.bountyAmount}}</text>
+      <text wx:if="{{post.hasBounty && post.bountyStatusName}}" class="badge">{{post.bountyStatusName}}</text>
+    </view>
+    <view class="row gap-16 t-muted pc-counts">
+      <text>赞 {{post.likeCount}}</text>
+      <text>评 {{post.commentCount}}</text>
+      <text>藏 {{post.collectCount}}</text>
+    </view>
+  </view>
+</view>

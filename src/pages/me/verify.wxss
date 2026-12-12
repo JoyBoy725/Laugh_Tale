@@ -1,0 +1,71 @@
+.verify-link {
+  padding: 8rpx 0;
+}
+
+/* 邮箱 / 验证码 / 学校搜索框的高度统一由 app.wxss 的 .input-me 给（72rpx，真机确认过合适）。
+   不要在这里补 padding-top / padding-bottom：宿主一旦留上下 padding，wx-input 内层
+   （min-height: 1.4rem）会比内容区高，溢出被裁，占位符和空值光标又会偏移。 */
+
+/* ---------- 学校选择弹层 ---------- */
+.verify-mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background-color: rgba(17, 17, 17, 0.45);
+  z-index: 50;
+}
+
+.verify-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  max-height: 70vh;
+  padding: 24rpx 28rpx calc(24rpx + env(safe-area-inset-bottom));
+  border-radius: 16rpx 16rpx 0 0;
+  background-color: var(--bg);
+}
+
+.verify-sheet-head {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.verify-sheet-title {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.verify-sheet-close {
+  padding: 8rpx 0 8rpx 24rpx;
+}
+
+.verify-search {
+  flex-shrink: 0;
+}
+
+.verify-school-list {
+  flex: 1;
+  min-height: 0;
+  margin-top: 16rpx;
+}
+
+.verify-school-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16rpx;
+  padding: 24rpx 8rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.verify-school-item-active {
+  background-color: var(--bg-soft);
+}

@@ -1,0 +1,50 @@
+<view class="page">
+  <view wx:if="{{error}}" class="notice notice-warn bi-pad">{{error}}</view>
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+
+  <block wx:elif="{{item}}">
+    <!-- 条目内容 -->
+    <view class="bi-head">
+      <view class="bi-title">{{item.name}}</view>
+      <view wx:if="{{item.priceText}}" class="bi-price">{{item.priceText}}</view>
+      <view wx:if="{{item.summary}}" class="t-sub mt-8">{{item.summary}}</view>
+      <view class="bi-suggest" bindtap="onSuggest">补充 / 修改</view>
+    </view>
+
+    <!-- 属性表：房间号、收费、预约方式等 -->
+    <view wx:if="{{attrs.length}}" class="bi-attrs">
+      <view wx:for="{{attrs}}" wx:for-item="attr" wx:key="key" class="bi-attr">
+        <view class="bi-attr-label">{{attr.label}}</view>
+        <view class="bi-attr-value">{{attr.value}}</view>
+      </view>
+    </view>
+
+    <!-- 正文：按换行分段 -->
+    <view wx:if="{{item.content}}" class="bi-content">
+      <text>{{item.content}}</text>
+    </view>
+
+    <!-- 大家提交过的补充或修改：所有人可见 -->
+    <view class="bi-section">
+      <view class="bi-section-title">大家的补充与修改 {{suggestions.length}} 条</view>
+      <view wx:if="{{!suggestions.length}}" class="t-muted">还没有人提交过补充或修改</view>
+
+      <view wx:for="{{suggestions}}" wx:for-item="row" wx:key="id" class="bi-sug">
+        <view class="row-between">
+          <view class="row gap-8">
+            <text class="chip">{{row.kindName}}</text>
+            <text class="chip {{row.isPending ? 'chip-warn' : (row.status === 'accepted' ? 'chip-ok' : '')}}">
+              {{row.statusName}}
+            </text>
+          </view>
+          <text class="t-muted">{{row.createdAtText}}</text>
+        </view>
+        <view class="t-body mt-8 bi-sug-content">{{row.content}}</view>
+        <view class="t-muted mt-8">{{row.authorName}} 提交</view>
+        <view wx:if="{{!row.isPending}}" class="t-muted mt-8">
+          {{row.handledByName}} · {{row.handledAtText}}{{row.handleNote ? ' · ' + row.handleNote : ''}}
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

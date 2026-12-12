@@ -1,0 +1,32 @@
+<view class="page">
+  <view class="page-pad">
+    <view class="card">
+      <view class="row-between">
+        <text class="t-body">已达成</text>
+        <text class="t-title">{{achievedCount}} / {{total}}</text>
+      </view>
+      <view class="t-muted mt-8">成就按真实数据统计，无法手动修改。奖励目前只有徽章，红包字段已预留但未发放。</view>
+    </view>
+    <view wx:if="{{error}}" class="notice notice-warn mt-16">{{error}}</view>
+  </view>
+
+  <view wx:for="{{items}}" wx:for-item="item" wx:key="code" class="card-flat">
+    <view class="row-between">
+      <view class="row gap-8">
+        <text class="t-body t-strong">{{item.name}}</text>
+        <text class="chip {{item.achieved ? 'chip-solid' : ''}}">{{item.badgeText}}</text>
+      </view>
+      <text class="t-muted">{{item.progressText}}</text>
+    </view>
+    <view class="t-sub mt-8">{{item.description}}</view>
+    <view class="ac-bar mt-12">
+      <view class="ac-bar-fill" style="width: {{item.percent}}%"></view>
+    </view>
+    <view wx:if="{{item.rewardText}}" class="t-muted mt-8">
+      {{item.rewardText}}{{item.rewardNote ? ' · ' + item.rewardNote : ''}}
+    </view>
+  </view>
+
+  <view wx:if="{{!items.length && !loading}}" class="empty">还没有成就定义</view>
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+</view>

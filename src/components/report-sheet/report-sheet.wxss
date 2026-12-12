@@ -1,0 +1,71 @@
+.rs-mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background-color: rgba(17, 17, 17, 0.45);
+  z-index: 60;
+}
+
+.rs-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 24rpx 28rpx calc(24rpx + env(safe-area-inset-bottom));
+  border-radius: 16rpx 16rpx 0 0;
+  background-color: var(--bg);
+}
+
+.rs-head {
+  margin-bottom: 12rpx;
+}
+
+.rs-title {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.rs-close {
+  padding: 8rpx 0 8rpx 24rpx;
+}
+
+.rs-target {
+  padding: 12rpx 16rpx;
+  background-color: var(--bg-soft);
+  border-radius: 6rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rs-label {
+  margin-top: 20rpx;
+  margin-bottom: 10rpx;
+}
+
+.rs-reasons {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.rs-reason {
+  height: 52rpx;
+  padding: 0 20rpx;
+  font-size: 24rpx;
+}
+
+.rs-detail {
+  min-height: 140rpx;
+}
+
+.rs-error {
+  margin-top: 16rpx;
+}
+
+.rs-actions {
+  margin-top: 24rpx;
+}

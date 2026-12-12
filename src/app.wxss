@@ -1,0 +1,300 @@
+/** 极简工具风：黑白灰为主、线条利落、信息密度高 */
+
+/* Libre Caslon Text：英文和数字用的衬线体，中文自动回退到后面的字体。
+   只含 latin 子集（105 个字符：A-Z a-z 0-9 + 常用标点），所以中文一个都不会被它渲染。
+   许可 SIL OFL 1.1，全文见 assets/fonts/OFL.txt。
+
+   ⚠ 这个本地路径写法在真机上不一定生效（社区说法不一），所以 app.js 里还用
+   wx.loadFontFace + Data URL 兜了一道。两条都失败也只是回退到系统字体，不影响功能。 */
+@font-face {
+  font-family: "Libre Caslon Text";
+  src: url("/assets/fonts/LibreCaslonText-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Libre Caslon Text";
+  src: url("/assets/fonts/LibreCaslonText-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+page {
+  --bg: #ffffff;
+  --bg-soft: #f6f6f7;
+  --bg-sunken: #f0f0f1;
+  --line: #e4e4e6;
+  --line-strong: #111111;
+  --text: #111111;
+  --text-2: #55555a;
+  --text-3: #94949a;
+  --accent: #111111;
+  --warn: #c2371f;
+  --ok: #1f7a4d;
+
+  background-color: var(--bg);
+  color: var(--text);
+  /* 顺序很重要：Libre Caslon Text 只有 latin 字符，中文遇到它会逐字回退到下一个字体。
+     英文数字走衬线体，中文走苹方 / 微软雅黑，两种风格在同一行里各管各的。 */
+  font-family: "Libre Caslon Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 28rpx;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+view, text, scroll-view, button, input, textarea, image {
+  box-sizing: border-box;
+}
+
+/* 表单控件在小程序里不继承 page 的 font-family（内置默认样式会盖掉），
+   必须显式写一遍，否则输入框里打英文字还是系统字体，和标题不一致。 */
+button, input, textarea {
+  font-family: inherit;
+}
+
+.page {
+  min-height: 100vh;
+  background-color: var(--bg);
+}
+
+.page-pad {
+  padding: 24rpx 28rpx;
+}
+
+/* 文本 */
+.t-title { font-size: 34rpx; font-weight: 600; line-height: 1.35; }
+.t-body { font-size: 28rpx; color: var(--text); }
+.t-sub { font-size: 24rpx; color: var(--text-2); }
+.t-muted { font-size: 22rpx; color: var(--text-3); }
+.t-strong { font-weight: 600; }
+.t-warn { color: var(--warn); }
+.t-ok { color: var(--ok); }
+.t-ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.t-clamp2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.t-clamp3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.t-mono { font-family: "SF Mono", Menlo, Consolas, monospace; }
+
+/* 布局 */
+.row { display: flex; flex-direction: row; align-items: center; }
+.row-between { display: flex; flex-direction: row; align-items: center; justify-content: space-between; }
+.col { display: flex; flex-direction: column; }
+.flex-1 { flex: 1; min-width: 0; }
+.gap-8 { gap: 8rpx; }
+.gap-12 { gap: 12rpx; }
+.gap-16 { gap: 16rpx; }
+.gap-24 { gap: 24rpx; }
+.mt-8 { margin-top: 8rpx; }
+.mt-12 { margin-top: 12rpx; }
+.mt-16 { margin-top: 16rpx; }
+.mt-24 { margin-top: 24rpx; }
+.mt-32 { margin-top: 32rpx; }
+.mb-8 { margin-bottom: 8rpx; }
+.mb-16 { margin-bottom: 16rpx; }
+.mb-24 { margin-bottom: 24rpx; }
+
+/* 线条与分隔 */
+.hr { height: 1rpx; background-color: var(--line); }
+.hr-strong { height: 2rpx; background-color: var(--line-strong); }
+.card {
+  background-color: var(--bg);
+  border: 1rpx solid var(--line);
+  border-radius: 8rpx;
+  padding: 24rpx;
+}
+.card-flat {
+  border-bottom: 1rpx solid var(--line);
+  padding: 24rpx 28rpx;
+}
+
+/* 标签 / 徽标 */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 40rpx;
+  padding: 0 14rpx;
+  border: 1rpx solid var(--line);
+  border-radius: 4rpx;
+  font-size: 22rpx;
+  color: var(--text-2);
+  background-color: var(--bg);
+}
+.chip-active {
+  border-color: var(--line-strong);
+  color: var(--bg);
+  background-color: var(--accent);
+}
+.chip-solid {
+  border-color: var(--accent);
+  color: var(--bg);
+  background-color: var(--accent);
+}
+.chip-warn { border-color: var(--warn); color: var(--warn); }
+.chip-ok { border-color: var(--ok); color: var(--ok); }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  height: 32rpx;
+  padding: 0 10rpx;
+  border-radius: 4rpx;
+  background-color: var(--bg-sunken);
+  color: var(--text-2);
+  font-size: 20rpx;
+}
+
+/* 按钮 */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 76rpx;
+  padding: 0 28rpx;
+  border: 1rpx solid var(--accent);
+  border-radius: 6rpx;
+  background-color: var(--accent);
+  color: var(--bg);
+  font-size: 28rpx;
+  font-weight: 500;
+}
+.btn::after { border: none; }
+.btn-ghost {
+  background-color: var(--bg);
+  color: var(--text);
+  border-color: var(--line);
+}
+.btn-sm { height: 56rpx; padding: 0 20rpx; font-size: 24rpx; }
+.btn-block { width: 100%; }
+.btn[disabled], .btn-disabled {
+  opacity: 0.4;
+}
+
+/* 表单 */
+.field { margin-bottom: 24rpx; }
+.field-label {
+  font-size: 24rpx;
+  color: var(--text-2);
+  margin-bottom: 10rpx;
+}
+/* input 必须显式写 height，并且上下 padding 归零 —— 这是小程序 input 的硬约束。
+
+   wx-input 内置了 height / min-height: 1.4rem（1rem = 37.5rpx，恒为 52.5rpx），内层的
+   占位符层和正文层都是 height: inherit。配合全局 box-sizing: border-box，只要宿主留了
+   上下 padding，内容区就会被压到比内层矮，内层溢出被裁掉 —— 表现为「占位符和空值光标
+   偏移，有内容后文字反而正常」，外框也撑不到预期高度（实测只有 52.5rpx 而非 88rpx）。
+   这也是社区反复反馈的「border-box + 上下内边距 → 聚焦后占位符上移」那个老问题的同源。
+
+   上下 padding 归零后，内层正好填满内容区：占位符层靠内置的 flex 纵向居中，正文层靠原生
+   input 居中，两层自然对齐。横向 padding 照常保留。
+   不要给 input 写 line-height：它只作用于正文层，不影响占位符层，两层行高不同又会错位。
+
+   高度统一取 88rpx，和 .detail-send / .create-picker / .sheet-item 等既有元素保持一致；
+   需要更矮或更高的地方在页面里用 height + min-height 单独覆盖。 */
+.input {
+  width: 100%;
+  height: 88rpx;
+  min-height: 88rpx;
+  padding: 0 20rpx;
+  border: 1rpx solid var(--line);
+  border-radius: 6rpx;
+  font-size: 28rpx;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+/* textarea 是另一套机制（可换行、无固定行框），padding 撑高在这里是安全的。 */
+.textarea {
+  width: 100%;
+  border: 1rpx solid var(--line);
+  border-radius: 6rpx;
+  padding: 22rpx 20rpx;
+  font-size: 28rpx;
+  background-color: var(--bg);
+  color: var(--text);
+}
+/* textarea 必须显式给行高，并且和 placeholder-style 里的行高保持一致：
+   占位符层不继承正文的 line-height，两层行高不同就会首行错位。
+   取 42rpx 与继承值相同，万一 placeholder-style 在个别端不生效也能对齐。 */
+.textarea { min-height: 200rpx; line-height: 42rpx; }
+.input:focus, .textarea:focus { border-color: var(--line-strong); }
+
+/* 「我的」下面的表单统一用这一档：72rpx（36pt）。
+   真机确认过这个高度合适 —— 比全局默认的 88rpx 矮一档，第三 tab 的表单更紧凑。
+   内容区 = 72 − 边框2 − 上下padding0 = 70rpx，远高于 wx-input 内层写死的 52.5rpx，占位符不会被裁。
+
+   必须连 min-height 一起写：内置的 min-height: 1.4rem 会顶住只写 height 的写法。
+   上下 padding 保持 0、不要写 line-height —— 前者会让内层溢出被裁、占位符和空值光标偏移；
+   后者只作用于正文层、不影响占位符层，两层行高不同又会错位。 */
+.input-me {
+  height: 72rpx;
+  min-height: 72rpx;
+}
+
+/* 空态 / 提示 */
+.empty {
+  padding: 80rpx 28rpx;
+  text-align: center;
+  color: var(--text-3);
+  font-size: 24rpx;
+}
+.notice {
+  padding: 20rpx 24rpx;
+  background-color: var(--bg-soft);
+  border-left: 4rpx solid var(--line-strong);
+  font-size: 24rpx;
+  color: var(--text-2);
+}
+.notice-warn {
+  border-left-color: var(--warn);
+  color: var(--warn);
+}
+
+/* 列表项 */
+.list-item {
+  padding: 24rpx 28rpx;
+  border-bottom: 1rpx solid var(--line);
+  background-color: var(--bg);
+}
+.list-item:last-child { border-bottom: none; }
+
+/* 底部固定操作条 */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 16rpx 28rpx calc(16rpx + env(safe-area-inset-bottom));
+  background-color: var(--bg);
+  border-top: 1rpx solid var(--line);
+  z-index: 20;
+}
+.bottom-spacer { height: 140rpx; }
+
+/* 加载态 */
+.loading {
+  padding: 48rpx;
+  text-align: center;
+  color: var(--text-3);
+  font-size: 24rpx;
+}
+
+/* 头像 */
+.avatar {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background-color: var(--bg-sunken);
+  border: 1rpx solid var(--line);
+  overflow: hidden;
+}
+.avatar-sm { width: 44rpx; height: 44rpx; }
+.avatar-lg { width: 96rpx; height: 96rpx; }

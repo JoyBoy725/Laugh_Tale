@@ -1,0 +1,13 @@
+.af-chips {
+  padding: 16rpx 20rpx 8rpx;
+  white-space: nowrap;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.af-chip {
+  margin-right: 16rpx;
+}
+
+.af-wrap {
+  flex-wrap: wrap;
+}

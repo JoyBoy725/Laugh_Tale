@@ -1,0 +1,44 @@
+<view class="page">
+  <view wx:if="{{!allowed && !loading}}" class="empty">只有开发者可以处理反馈</view>
+
+  <block wx:else>
+    <scroll-view class="af-chips" scroll-x>
+      <view wx:for="{{filters}}" wx:for-item="item" wx:key="key"
+        class="chip af-chip {{item.key === filter ? 'chip-active' : ''}}"
+        data-key="{{item.key}}" bindtap="onFilter">{{item.name}}</view>
+    </scroll-view>
+
+    <view wx:if="{{error}}" class="notice notice-warn">{{error}}</view>
+    <view wx:if="{{!list.length && !loading}}" class="empty">这个状态下没有反馈</view>
+
+    <view wx:for="{{list}}" wx:for-item="item" wx:key="id" class="card-flat">
+      <view class="row-between">
+        <view class="row gap-8">
+          <text class="chip">{{item.categoryName}}</text>
+          <text class="t-muted">{{item.ownerName}}</text>
+        </view>
+        <text class="t-muted">{{item.createdAtText}}</text>
+      </view>
+      <view class="t-title mt-8">{{item.title}}</view>
+      <view class="t-sub mt-8">{{item.content}}</view>
+
+      <view class="t-muted mt-16">流转状态（点一下切换）</view>
+      <view class="row gap-12 af-wrap mt-8">
+        <view wx:for="{{statuses}}" wx:for-item="status" wx:key="key"
+          class="chip {{status.key === item.status ? 'chip-active' : ''}}"
+          data-id="{{item.id}}" data-status="{{status.key}}" data-current="{{item.status}}"
+          bindtap="onSetStatus">{{status.name}}</view>
+      </view>
+
+      <view wx:if="{{item.reply}}" class="notice mt-16">
+        <view class="t-strong">已回复</view>
+        <view class="mt-8">{{item.reply}}</view>
+        <view wx:if="{{item.repliedAtText}}" class="t-muted mt-8">{{item.repliedAtText}}</view>
+      </view>
+      <button class="btn btn-sm btn-ghost mt-16" data-id="{{item.id}}" data-current="{{item.status}}"
+        bindtap="onReply">{{item.reply ? '修改回复' : '回复'}}</button>
+    </view>
+
+    <view wx:if="{{loading}}" class="loading">加载中…</view>
+  </block>
+</view>

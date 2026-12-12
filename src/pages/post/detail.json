@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "帖子详情",
+  "usingComponents": {
+    "report-sheet": "/components/report-sheet/report-sheet"
+  }
+}

@@ -1,0 +1,74 @@
+.map-page {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--bg);
+}
+
+.map {
+  width: 100%;
+  height: 100vh;
+}
+
+.map-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  padding: 16rpx 20rpx;
+}
+
+.map-school {
+  margin-top: 12rpx;
+  padding: 16rpx 20rpx;
+  border: 1rpx solid var(--line);
+  border-radius: 6rpx;
+  background-color: var(--bg);
+}
+
+.map-school-action {
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}
+
+.map-tools {
+  position: absolute;
+  right: 20rpx;
+  top: 300rpx;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.map-tool {
+  width: 96rpx;
+  height: 96rpx;
+  border: 1rpx solid var(--line);
+  border-radius: 6rpx;
+  background-color: var(--bg);
+  color: var(--text);
+  font-size: 24rpx;
+  line-height: 94rpx;
+  text-align: center;
+}
+
+.map-tool-strong {
+  border-color: var(--accent);
+  background-color: var(--accent);
+  color: var(--bg);
+}
+
+.map-hint {
+  position: absolute;
+  left: 20rpx;
+  bottom: 32rpx;
+  z-index: 20;
+  padding: 12rpx 20rpx;
+  border: 1rpx solid var(--line);
+  border-radius: 6rpx;
+  background-color: var(--bg);
+  color: var(--text-2);
+  font-size: 24rpx;
+}

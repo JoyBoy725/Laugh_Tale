@@ -1,0 +1,25 @@
+<view class="page page-pad">
+  <view class="bs-target">条目：{{itemName || '（未指定）'}}</view>
+  <view class="t-muted mt-8">提交后会交给管理员审查，由管理员决定是否修改详情页。所有人可见大家提交过的内容。</view>
+
+  <view class="field mt-24">
+    <view class="field-label">类型</view>
+    <view class="row gap-12">
+      <view wx:for="{{kinds}}" wx:for-item="item" wx:key="key"
+        class="chip {{item.key === kind ? 'chip-active' : ''}}"
+        data-key="{{item.key}}" bindtap="onKind">{{item.name}}</view>
+    </view>
+  </view>
+
+  <view class="field">
+    <view class="field-label">内容</view>
+    <textarea class="textarea" maxlength="{{maxLength}}" value="{{content}}"
+      placeholder="{{kind === 'fix' ? '哪里有误？正确的信息是什么？' : '想补充什么内容？'}}"
+      bindinput="onContent" />
+    <view class="t-muted mt-8">{{content.length}} / {{maxLength}}</view>
+  </view>
+
+  <button class="btn btn-block" bindtap="onSubmit" disabled="{{submitting}}">
+    {{submitting ? '提交中…' : '提交'}}
+  </button>
+</view>

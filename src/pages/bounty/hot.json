@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "赏金热榜",
+  "usingComponents": {
+    "post-card": "/components/post-card/post-card"
+  }
+}

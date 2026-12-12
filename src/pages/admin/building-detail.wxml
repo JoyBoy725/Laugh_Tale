@@ -1,0 +1,175 @@
+<view class="page">
+  <view wx:if="{{!allowed && !loading}}" class="empty">只有开发者可以维护建筑详情</view>
+
+  <block wx:else>
+    <!-- 学校 / 建筑 -->
+    <view class="adb-top">
+      <picker mode="selector" range="{{schoolNames}}" value="{{schoolIndex}}" bindchange="onSchoolChange">
+        <view class="input input-me row-between">
+          <text>{{schoolNames[schoolIndex] || '还没有学校'}}</text>
+          <text class="t-muted">切换学校</text>
+        </view>
+      </picker>
+      <picker class="mt-12" mode="selector" range="{{buildingNames}}" value="{{buildingIndex}}"
+        bindchange="onBuildingChange">
+        <view class="input input-me row-between">
+          <text>{{buildingNames[buildingIndex] || '这个学校还没有建筑'}}</text>
+          <text class="t-muted">切换建筑</text>
+        </view>
+      </picker>
+      <view class="row gap-12 mt-12">
+        <button class="btn btn-sm btn-ghost flex-1" bindtap="onPreview" disabled="{{!buildings.length}}">
+          到地图上按用户看到的样子打开
+        </button>
+      </view>
+      <view wx:if="{{error}}" class="notice notice-warn mt-12">{{error}}</view>
+    </view>
+
+    <!-- 侧边分类 -->
+    <view class="adb-section">
+      <view class="adb-title row-between">
+        <text>侧边分类（{{groups.length}}）</text>
+        <button class="btn btn-sm btn-ghost" bindtap="onNewGroup">新增分类</button>
+      </view>
+
+      <scroll-view class="adb-chips" scroll-x>
+        <view wx:for="{{groups}}" wx:for-item="group" wx:key="id"
+          class="chip adb-chip {{group.id === activeGroupId ? 'chip-active' : ''}}"
+          data-id="{{group.id}}" bindtap="onGroup">{{group.name}}</view>
+      </scroll-view>
+      <view class="t-muted mt-8">第一项「常见问题」由系统自动建，每栋楼只有一个，不能改名也不能删。</view>
+      <!-- 分类说明：没写就不显示这一行 -->
+      <view wx:if="{{activeGroup && activeGroup.note}}" class="t-sub mt-8">
+        分类说明：{{activeGroup.note}}
+      </view>
+
+      <view wx:if="{{activeGroup}}" class="row gap-12 mt-12">
+        <button class="btn btn-sm btn-ghost flex-1" bindtap="onEditGroup"
+          disabled="{{activeGroup.kind === 'faq'}}">改这个分类</button>
+        <button class="btn btn-sm btn-ghost flex-1" bindtap="onDeleteGroup"
+          disabled="{{activeGroup.kind === 'faq'}}">删这个分类</button>
+      </view>
+
+      <!-- 分类表单 -->
+      <view wx:if="{{showGroupForm}}" class="adb-form">
+        <view class="t-strong mb-16">{{groupForm.id ? '修改分类' : '新增分类'}}</view>
+        <view class="field">
+          <view class="field-label">名称（楼层 / 窗口等，20 字以内）</view>
+          <input class="input input-me" value="{{groupForm.name}}" maxlength="20" placeholder="例如 二层、饺子窗口"
+            data-field="name" bindinput="onGroupField" />
+        </view>
+        <view class="field">
+          <view class="field-label">分类说明（100 字以内，可留空）</view>
+          <input class="input input-me" value="{{groupForm.note}}" maxlength="100"
+            placeholder="这一栏整体适用的信息，例如 一楼 · 当窗结算"
+            data-field="note" bindinput="onGroupField" />
+          <view class="t-muted mt-8">食堂用来写窗口位置、结算方式这类整栏适用的信息，会显示在右侧列表顶部。</view>
+        </view>
+        <view class="field">
+          <view class="field-label">排序（数字越小越靠前，常见问题固定第一）</view>
+          <input class="input input-me" type="number" value="{{groupForm.sortOrder}}"
+            data-field="sortOrder" bindinput="onGroupField" />
+        </view>
+        <view class="row gap-12">
+          <button class="btn btn-sm btn-ghost flex-1" bindtap="onCancelForm">取消</button>
+          <button class="btn btn-sm flex-1" bindtap="onSaveGroup" disabled="{{saving}}">保存分类</button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 分类下的条目 -->
+    <view class="adb-section">
+      <view class="adb-title row-between">
+        <text>{{activeGroup ? activeGroup.name : '内容'}}（{{visibleItems.length}}）</text>
+        <button class="btn btn-sm" bindtap="onNewItem" disabled="{{!activeGroup}}">新增内容</button>
+      </view>
+
+      <!-- 条目表单 -->
+      <view wx:if="{{showItemForm}}" class="adb-form">
+        <view class="t-strong mb-16">{{itemForm.id ? '修改内容' : '新增内容'}}</view>
+
+        <view class="field">
+          <view class="field-label">名称（40 字以内）</view>
+          <input class="input input-me" value="{{itemForm.name}}" maxlength="40" placeholder="例如 101 学工办"
+            data-field="name" bindinput="onItemField" />
+        </view>
+
+        <view class="field">
+          <view class="field-label">所属分类</view>
+          <picker mode="selector" range="{{groupNames}}" value="{{itemGroupIndex}}" bindchange="onItemGroupChange">
+            <view class="input input-me row-between">
+              <text>{{groupNames[itemGroupIndex] || '请选择'}}</text>
+              <text class="t-muted">切换</text>
+            </view>
+          </picker>
+        </view>
+
+        <view class="field">
+          <view class="field-label">简要介绍（200 字以内，显示在建筑窗口的列表里）</view>
+          <input class="input input-me" value="{{itemForm.summary}}" maxlength="200" placeholder="一句话说明这是什么"
+            data-field="summary" bindinput="onItemField" />
+        </view>
+
+        <view class="field">
+          <view class="field-label">价格（元，可留空）</view>
+          <input class="input input-me" type="digit" value="{{itemForm.price}}" placeholder="食堂菜品填价格，其他建筑留空"
+            data-field="price" bindinput="onItemField" />
+          <view class="t-muted mt-8">填了会显示在名称右边；留空就不显示。最多两位小数。</view>
+        </view>
+
+        <view class="field">
+          <view class="field-label">正文（5000 字以内，按换行分段）</view>
+          <textarea class="textarea adb-content" value="{{itemForm.content}}" maxlength="5000"
+            placeholder="可办业务、菜品价格、预约方式等详细内容"
+            placeholder-style="line-height: 42rpx;" data-field="content" bindinput="onItemField" />
+        </view>
+
+        <view class="field">
+          <view class="row-between">
+            <text class="field-label">属性表（{{itemForm.attrs.length}} / {{maxAttrs}}）</text>
+            <text class="t-muted adb-link" bindtap="onAddAttr">+ 加一项</text>
+          </view>
+          <view class="t-muted mb-16">房间号、收费、开放时间这类成对的信息放这里；左标签右值。</view>
+          <view wx:for="{{itemForm.attrs}}" wx:for-item="attr" wx:for-index="index" wx:key="key"
+            class="adb-attr">
+            <input class="input input-me adb-attr-label" value="{{attr.label}}" placeholder="标签"
+              data-index="{{index}}" bindinput="onAttrLabel" />
+            <input class="input input-me adb-attr-value" value="{{attr.value}}" placeholder="值"
+              data-index="{{index}}" bindinput="onAttrValue" />
+            <text class="chip adb-attr-del" data-index="{{index}}" bindtap="onRemoveAttr">删</text>
+          </view>
+          <view wx:if="{{!itemForm.attrs.length}}" class="t-muted">还没有属性，不加也可以。</view>
+        </view>
+
+        <view class="field">
+          <view class="field-label">排序（数字越小越靠前）</view>
+          <input class="input input-me" type="number" value="{{itemForm.sortOrder}}"
+            data-field="sortOrder" bindinput="onItemField" />
+        </view>
+
+        <view class="row gap-12">
+          <button class="btn btn-sm btn-ghost flex-1" bindtap="onCancelForm">取消</button>
+          <button class="btn btn-sm flex-1" bindtap="onSaveItem" disabled="{{saving}}">保存内容</button>
+        </view>
+        <button wx:if="{{itemForm.id}}" class="btn btn-sm btn-ghost btn-block mt-12 adb-danger"
+          bindtap="onDeleteCurrentItem">删除这条内容</button>
+      </view>
+
+      <view wx:if="{{!visibleItems.length && !loading && !showItemForm}}" class="empty">这个分类下还没有内容</view>
+
+      <view wx:for="{{visibleItems}}" wx:for-item="item" wx:key="id" class="list-item row-between"
+        data-id="{{item.id}}" bindtap="onEditItem">
+        <view class="flex-1">
+          <view class="t-body t-strong">{{item.name}}</view>
+          <view wx:if="{{item.summary}}" class="t-sub mt-8">{{item.summary}}</view>
+          <view class="t-muted mt-8">
+            属性 {{item.attrCount}} 项 · 正文 {{item.contentLength}} 字 · 排序 {{item.sortOrder}}{{item.price ? ' · ¥' + item.price : ''}}
+          </view>
+        </view>
+        <text class="t-muted adb-arrow">编辑</text>
+      </view>
+    </view>
+
+    <view wx:if="{{loading}}" class="loading">加载中…</view>
+  </block>
+</view>

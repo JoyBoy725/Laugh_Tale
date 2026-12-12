@@ -1,0 +1,51 @@
+<view class="page">
+  <block wx:if="{{authState === 'signed-out'}}">
+    <view class="page-pad">
+      <login-panel bind:signedin="onSignedIn" />
+    </view>
+  </block>
+
+  <block wx:elif="{{authState === 'signed-in'}}">
+    <view class="me-head">
+      <image wx:if="{{profile.avatar_url}}" class="avatar avatar-lg" src="{{profile.avatar_url}}" mode="aspectFill" />
+      <view wx:else class="avatar avatar-lg me-avatar-text">{{avatarText}}</view>
+      <view class="flex-1">
+        <view class="row gap-8">
+          <text class="t-title">{{profile.owner_name || '未命名'}}</text>
+          <text class="chip">{{roleName}}</text>
+        </view>
+        <view wx:if="{{profile.signature}}" class="t-body mt-8">{{profile.signature}}</view>
+        <view class="t-sub mt-8">{{schoolName || '尚未绑定学校'}} · {{profile.edu_verified ? '已认证' : '未认证'}}</view>
+        <view class="t-muted mt-8 me-edit-entry" bindtap="onEditProfile">编辑资料 ›</view>
+      </view>
+    </view>
+
+    <view wx:if="{{error}}" class="notice notice-warn">{{error}}</view>
+
+    <view wx:for="{{groups}}" wx:for-item="group" wx:key="title" class="me-group">
+      <view class="me-group-title">{{group.title}}</view>
+      <view wx:for="{{group.items}}" wx:for-item="item" wx:key="key" class="list-item row-between"
+        data-url="{{item.url}}" bindtap="onMenu">
+        <view class="flex-1">
+          <view class="row gap-8">
+            <text class="t-body">{{item.name}}</text>
+            <text wx:if="{{item.badge}}" class="badge me-badge">{{item.badge}}</text>
+          </view>
+          <view class="t-muted mt-8">{{item.desc}}</view>
+        </view>
+        <text class="t-muted me-arrow">›</text>
+      </view>
+    </view>
+
+    <view wx:if="{{showBootstrap}}" class="page-pad">
+      <button class="btn btn-ghost btn-block" bindtap="onBootstrap">申请开发者权限（演示）</button>
+    </view>
+
+    <view class="page-pad">
+      <button class="btn btn-ghost btn-block" bindtap="onSignOut">退出登录</button>
+    </view>
+    <view class="t-muted me-uid">账号 ID：{{uid}}</view>
+  </block>
+
+  <view wx:else class="loading">正在加载…</view>
+</view>

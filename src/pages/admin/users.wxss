@@ -1,0 +1,18 @@
+.au-title {
+  padding: 20rpx 28rpx 8rpx;
+  color: var(--text-3);
+  font-size: 22rpx;
+}
+
+.au-wrap {
+  flex-wrap: wrap;
+}
+
+.au-avatar-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-2);
+  font-size: 24rpx;
+  font-weight: 600;
+}

@@ -1,0 +1,34 @@
+.sc-head {
+  padding: 24rpx 24rpx 20rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.sc-section {
+  padding: 24rpx;
+}
+
+.sc-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+}
+
+/* 证据快照：灰底 + 左侧粗线，和普通正文区分开 */
+.sc-excerpt {
+  padding: 16rpx 20rpx;
+  border-left: 4rpx solid var(--line-strong);
+  background-color: var(--bg-soft);
+  word-break: break-word;
+}
+
+.sc-link {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 6rpx;
+}
+
+.sc-remove {
+  border-color: var(--warn);
+  background-color: var(--warn);
+  color: #ffffff;
+}

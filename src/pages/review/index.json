@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "审查台",
+  "usingComponents": {
+    "login-panel": "/components/login-panel/login-panel",
+    "post-card": "/components/post-card/post-card"
+  }
+}

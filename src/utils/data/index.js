@@ -1,0 +1,21 @@
+// 数据访问层统一出口。页面只从这里取接口，不直接接触 cloud.database。
+module.exports = {
+    auth: require('./auth'),
+    config: require('./config'),
+    school: require('./school'),
+    post: require('./post'),
+    comment: require('./comment'),
+    social: require('./social'),
+    review: require('./review'),
+    bounty: require('./bounty'),
+    achievement: require('./achievement'),
+    feedback: require('./feedback'),
+    report: require('./report'),
+    sensitive: require('./sensitive'),
+    detail: require('./detail'),
+    notification: require('./notification'),
+    building: require('./building'),
+    upload: require('./upload'),
+    ai: require('./ai'),
+    topic: require('./topic'),
+};

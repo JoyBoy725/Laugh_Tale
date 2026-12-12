@@ -1,0 +1,30 @@
+<view wx:if="{{open}}" class="rs-mask" bindtap="close">
+  <view class="rs-sheet" catchtap="noop">
+    <view class="row-between rs-head">
+      <view class="rs-title">举报{{targetType === 'comment' ? '评论' : '帖子'}}</view>
+      <text class="t-muted rs-close" bindtap="close">关闭</text>
+    </view>
+
+    <view wx:if="{{targetLabel}}" class="rs-target t-muted">对象：{{targetLabel}}</view>
+
+    <view class="t-muted rs-label">选择理由</view>
+    <view class="rs-reasons">
+      <view wx:for="{{reasons}}" wx:for-item="item" wx:key="key"
+        class="chip rs-reason {{item.key === reason ? 'chip-active' : ''}}"
+        data-key="{{item.key}}" bindtap="onPickReason">{{item.name}}</view>
+    </view>
+
+    <view class="t-muted rs-label">补充说明（选填）</view>
+    <textarea class="textarea rs-detail" value="{{detail}}" maxlength="{{200}}"
+      placeholder="可以补充具体情况，管理员会看到" bindinput="onDetail" />
+
+    <view wx:if="{{error}}" class="notice notice-warn rs-error">{{error}}</view>
+
+    <view class="row gap-12 rs-actions">
+      <button class="btn btn-ghost flex-1" bindtap="close" disabled="{{submitting}}">取消</button>
+      <button class="btn flex-1" bindtap="onSubmit" disabled="{{submitting}}">
+        {{submitting ? '提交中…' : '提交举报'}}
+      </button>
+    </view>
+  </view>
+</view>

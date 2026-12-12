@@ -1,0 +1,10 @@
+{
+  "name": "campus-open-map",
+  "version": "1.0.0",
+  "private": true,
+  "description": "校园开源社区功能地图（微信小程序）",
+  "dependencies": {
+    "@tencent-ai/workbuddy-analytics": "^0.1.2",
+    "@tencent-ai/workbuddy-cloud-sdk": "^0.1.4-dev.7a7e653.202612091055"
+  }
+}

@@ -1,0 +1,37 @@
+<view class="page">
+  <view class="hot-top">
+    <view class="row-between">
+      <text class="t-strong t-ellipsis">{{schoolName}}</text>
+      <text class="t-muted">付费热榜 · 演示阶段不收款</text>
+    </view>
+    <view class="row gap-24 mt-12">
+      <view wx:for="{{tabs}}" wx:for-item="item" wx:key="key"
+        class="hot-tab {{item.key === tab ? 'hot-tab-active' : ''}}"
+        data-tab="{{item.key}}" bindtap="onTab">{{item.name}}</view>
+    </view>
+    <view wx:if="{{error}}" class="notice notice-warn mt-12">{{error}}</view>
+  </view>
+
+  <view wx:if="{{!posts.length && !loading}}" class="empty">
+    {{tab === 'hot' ? '热榜暂时空着' : '还没有赏金任务'}}
+  </view>
+
+  <view wx:for="{{posts}}" wx:for-item="post" wx:key="id" class="hot-item">
+    <post-card post="{{post}}" showSchool bind:tap="onTapPost" bind:tapbuilding="onTapBuilding"
+      bind:tapowner="onTapOwner" />
+    <view wx:if="{{isDeveloper}}" class="hot-dev row-between">
+      <text class="t-muted">
+        {{post.hotPaid ? ('已上榜 · 第 ' + (post.hotRank || '-') + ' 位') : '未上榜'}}
+      </text>
+      <view class="row gap-12">
+        <button wx:if="{{post.hotPaid}}" class="btn btn-sm btn-ghost" data-id="{{post.id}}"
+          data-rank="{{post.hotRank}}" bindtap="onSetRank">设排名</button>
+        <button class="btn btn-sm btn-ghost" data-id="{{post.id}}" data-hot="{{post.hotPaid}}"
+          bindtap="onToggleHot">{{post.hotPaid ? '下榜' : '上榜'}}</button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+  <view wx:elif="{{!hasMore && posts.length}}" class="loading">没有更多了</view>
+</view>

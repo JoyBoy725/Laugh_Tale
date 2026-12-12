@@ -1,0 +1,141 @@
+/* 整页不滚动：头部固定，列表在自己的 scroll-view 里滚 */
+.cm-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.cm-fixed {
+  flex: none;
+  background-color: var(--bg);
+  border-bottom: 2rpx solid var(--line-strong);
+}
+
+.cm-top {
+  padding: 16rpx 20rpx 8rpx;
+}
+
+/* 区块小标题：让每个区块有明确归属 */
+.cm-label {
+  flex-shrink: 0;
+  padding: 2rpx 10rpx;
+  border-radius: 4rpx;
+  background-color: var(--bg-sunken);
+  color: var(--text-2);
+  font-size: 20rpx;
+  font-weight: 600;
+}
+
+/* 学校行 */
+.cm-school {
+  margin: 12rpx 20rpx 0;
+  padding: 16rpx 20rpx;
+  border: 1rpx solid var(--line);
+  border-radius: 6rpx;
+  background-color: var(--bg-soft);
+}
+
+.cm-link {
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}
+
+.cm-notice {
+  margin: 12rpx 20rpx 0;
+}
+
+/* 赏金热榜 */
+.cm-hot {
+  margin: 12rpx 20rpx 0;
+  border: 1rpx solid var(--accent);
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+
+.cm-hot-head {
+  padding: 10rpx 20rpx;
+  border-bottom: 1rpx solid var(--line);
+  background-color: var(--bg-soft);
+}
+
+/* 轮播压到单行：原来 168rpx 留了大片空白，把帖子列表挤得只剩一半 */
+.cm-swiper {
+  height: 76rpx;
+}
+
+.cm-hot-item {
+  height: 100%;
+  padding: 0 20rpx;
+  background-color: var(--bg);
+}
+
+.cm-hot-rank {
+  flex-shrink: 0;
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 4rpx;
+  background-color: var(--accent);
+  color: var(--bg);
+  font-size: 20rpx;
+  line-height: 36rpx;
+  text-align: center;
+}
+
+.cm-hot-money {
+  flex-shrink: 0;
+  color: var(--warn);
+  font-size: 24rpx;
+}
+
+/* 板块 / 排序：不再有标题条，靠上下边线分隔 */
+.cm-chips {
+  margin-top: 16rpx;
+  padding: 14rpx 20rpx 0;
+  white-space: nowrap;
+  border-top: 1rpx solid var(--line);
+}
+
+.cm-chip {
+  margin-right: 16rpx;
+}
+
+.cm-sorts {
+  padding: 12rpx 20rpx 12rpx;
+}
+
+.cm-sort {
+  margin-right: 36rpx;
+  color: var(--text-3);
+  font-size: 24rpx;
+}
+
+.cm-sort-active {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* 滚动列表 */
+.cm-scroll {
+  flex: 1;
+  min-height: 0;
+}
+
+.cm-scroll-spacer {
+  height: 180rpx;
+}
+
+.cm-fab {
+  position: fixed;
+  right: 28rpx;
+  bottom: 40rpx;
+  z-index: 20;
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 50%;
+  background-color: var(--accent);
+  color: var(--bg);
+  font-size: 26rpx;
+  line-height: 110rpx;
+  text-align: center;
+}

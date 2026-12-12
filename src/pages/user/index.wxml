@@ -1,0 +1,69 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="loading">正在加载…</view>
+  <view wx:elif="{{error}}" class="empty">{{error}}</view>
+
+  <block wx:elif="{{profile}}">
+    <!-- 顶部：左侧头像，右侧关注 / 拉黑；昵称与签名在下方独占一行 -->
+    <view class="us-head">
+      <image wx:if="{{profile.avatarUrl}}" class="avatar avatar-lg" src="{{profile.avatarUrl}}" mode="aspectFill" />
+      <view wx:else class="avatar avatar-lg us-avatar-text">{{profile.initial}}</view>
+
+      <!-- 未登录或看自己时不显示关注 / 拉黑 -->
+      <view wx:if="{{signedIn && !isMine}}" class="us-actions">
+        <!-- 已关注：两个按钮合二为一 -->
+        <button wx:if="{{following}}" class="btn btn-ghost btn-sm us-btn" bindtap="onFollow" disabled="{{acting}}">取消关注</button>
+        <!-- 已拉黑：两个按钮合二为一 -->
+        <button wx:elif="{{blocked}}" class="btn btn-ghost btn-sm us-btn" bindtap="onUnblock" disabled="{{acting}}">取消拉黑</button>
+        <!-- 都没做：关注 + 拉黑 -->
+        <block wx:else>
+          <button class="btn btn-sm us-btn" bindtap="onFollow" disabled="{{acting}}">关注</button>
+          <button class="btn btn-ghost btn-sm us-btn" bindtap="onBlock" disabled="{{acting}}">拉黑</button>
+        </block>
+      </view>
+    </view>
+
+    <view class="us-name">
+      <view class="row gap-8">
+        <text class="t-title">{{profile.ownerName}}</text>
+        <text wx:if="{{profile.roleName}}" class="chip">{{profile.roleName}}</text>
+      </view>
+      <view wx:if="{{profile.signature}}" class="t-sub mt-8">{{profile.signature}}</view>
+    </view>
+
+    <!-- 统计：粉丝 / 关注 / 发帖 -->
+    <view class="us-stats">
+      <view class="us-stat">
+        <text class="us-stat-num">{{stats.followers}}</text>
+        <text class="t-muted">粉丝</text>
+      </view>
+      <view class="us-stat">
+        <text class="us-stat-num">{{stats.following}}</text>
+        <text class="t-muted">关注</text>
+      </view>
+      <view class="us-stat">
+        <text class="us-stat-num">{{stats.posts}}</text>
+        <text class="t-muted">发帖</text>
+      </view>
+    </view>
+
+    <!-- 资料 -->
+    <view class="us-profile">
+      <view class="us-section-title">资料</view>
+      <view wx:if="{{profile.bio}}" class="t-body us-bio">{{profile.bio}}</view>
+      <view wx:else class="t-muted">TA 还没有填写自我介绍</view>
+      <view class="us-meta">
+        <text class="t-muted">{{profile.schoolName || '尚未绑定学校'}} · {{profile.eduVerified ? '已认证' : '未认证'}}</text>
+        <text class="t-muted">加入于 {{profile.createdAtText}}</text>
+      </view>
+    </view>
+
+    <!-- 帖子 -->
+    <view class="us-section-title us-posts-title">发布的帖子</view>
+    <view wx:if="{{blocked}}" class="empty">已拉黑，看不到 TA 的帖子</view>
+    <view wx:elif="{{!posts.length && !loadingPosts}}" class="empty">还没有发布过帖子</view>
+    <post-card wx:for="{{posts}}" wx:for-item="post" wx:key="id" post="{{post}}"
+      showSchool bind:tap="onTapPost" bind:tapowner="onTapOwner" />
+    <view wx:if="{{loadingPosts}}" class="loading">加载中…</view>
+    <view wx:elif="{{!hasMore && posts.length}}" class="loading">没有更多了</view>
+  </block>
+</view>

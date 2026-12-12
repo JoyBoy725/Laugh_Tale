@@ -1,0 +1,52 @@
+.ds-chips {
+  padding: 16rpx 20rpx 8rpx;
+  white-space: nowrap;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.ds-chip {
+  margin-right: 16rpx;
+}
+
+.ds-head {
+  padding: 16rpx 28rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.ds-pad {
+  margin: 24rpx 28rpx;
+}
+
+/* 用户提交的内容：灰底 + 左侧粗线，和下面的条目快照区分开 */
+.ds-content {
+  padding: 16rpx 20rpx;
+  border-left: 4rpx solid var(--line-strong);
+  background-color: var(--bg-soft);
+  font-size: 28rpx;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.ds-snapshot {
+  padding: 16rpx 20rpx;
+  border: 1rpx solid var(--line);
+  border-radius: 6rpx;
+}
+
+.ds-snap-body {
+  margin-top: 12rpx;
+  padding-top: 12rpx;
+  border-top: 1rpx solid var(--line);
+}
+
+.ds-snap-content {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.ds-link {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 6rpx;
+}

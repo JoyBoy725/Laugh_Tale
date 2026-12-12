@@ -1,0 +1,24 @@
+.hot-top {
+  padding: 16rpx 28rpx 12rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.hot-tab {
+  padding: 8rpx 0;
+  color: var(--text-3);
+  font-size: 26rpx;
+}
+
+.hot-tab-active {
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: inset 0 -4rpx 0 var(--line-strong);
+}
+
+.hot-item {
+  border-bottom: 1rpx solid var(--line);
+}
+
+.hot-dev {
+  padding: 0 28rpx 20rpx;
+}

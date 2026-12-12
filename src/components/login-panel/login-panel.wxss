@@ -1,0 +1,4 @@
+.login-panel {
+  padding: 80rpx 48rpx;
+  text-align: center;
+}

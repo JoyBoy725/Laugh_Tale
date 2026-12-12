@@ -1,0 +1,65 @@
+<view class="map-page">
+  <block wx:if="{{authState === 'signed-out'}}">
+    <view class="page-pad">
+      <login-panel id="loginPanel" bind:signedin="onSignedIn" />
+    </view>
+  </block>
+
+  <block wx:elif="{{authState === 'signed-in'}}">
+    <map
+      class="map"
+      latitude="{{latitude}}"
+      longitude="{{longitude}}"
+      scale="{{scale}}"
+      polygons="{{polygons}}"
+      polylines="{{polylines}}"
+      markers="{{markers}}"
+      show-location="{{showLocation}}"
+      bindtap="onMapTap"
+      bindmarkertap="onMarkerTap"
+      bindlabeltap="onLabelTap"
+    ></map>
+
+    <view class="map-top">
+      <ai-ask id="aiAsk" schoolId="{{schoolId}}" schoolName="{{schoolName}}" signedIn="{{true}}"
+        collapseToken="{{aiCollapseToken}}" bind:tapcite="onTapCite" bind:expand="onAiExpand" />
+      <view class="map-school row-between" bindtap="onSwitchSchool">
+        <text class="t-strong t-ellipsis">{{schoolName}}</text>
+        <text class="t-muted map-school-action">切换学校</text>
+      </view>
+      <view wx:if="{{error}}" class="notice notice-warn mt-12">{{error}}</view>
+    </view>
+
+    <view class="map-tools">
+      <view class="map-tool" bindtap="onLocate">定位</view>
+      <view class="map-tool map-tool-strong" bindtap="onCreatePost">发帖</view>
+    </view>
+
+    <view wx:if="{{!panelVisible}}" class="map-hint">点击建筑查看板块内容</view>
+
+    <section-panel
+      wx:if="{{panelVisible}}"
+      id="sectionPanel"
+      building="{{selected}}"
+      activeSection="{{activeSection}}"
+      posts="{{posts}}"
+      loading="{{loadingPosts}}"
+      hasMore="{{hasMore}}"
+      detailGroups="{{detailGroups}}"
+      detailItems="{{detailItems}}"
+      detailActiveGroupId="{{detailActiveGroupId}}"
+      detailLoading="{{detailLoading}}"
+      detailError="{{detailError}}"
+      bind:close="closePanel"
+      bind:changesection="onSectionChange"
+      bind:detailgroup="onDetailGroup"
+      bind:detailitem="onDetailItem"
+      bind:tapost="onTapPost"
+      bind:tapowner="onTapOwner"
+      bind:createpost="onCreatePost"
+      bind:loadmore="onLoadMore"
+    />
+  </block>
+
+  <view wx:else class="loading">正在加载…</view>
+</view>

@@ -1,0 +1,65 @@
+<view class="page">
+  <view class="page-pad">
+    <button class="btn btn-ghost btn-block" bindtap="onToggleForm">
+      {{showForm ? '收起' : '提交新的反馈'}}
+    </button>
+
+    <view wx:if="{{showForm}}" class="card mt-16">
+      <view class="field">
+        <view class="field-label">类型</view>
+        <view class="row gap-12 fb-wrap">
+          <view wx:for="{{categories}}" wx:for-item="item" wx:key="key"
+            class="chip {{item.key === category ? 'chip-active' : ''}}"
+            data-key="{{item.key}}" bindtap="onCategory">{{item.name}}</view>
+        </view>
+      </view>
+      <view class="field">
+        <view class="row-between">
+          <view class="field-label">标题</view>
+          <text class="t-muted">{{title.length}}/60</text>
+        </view>
+        <input class="input input-me" value="{{title}}" placeholder="一句话描述问题或建议" maxlength="60" bindinput="onTitle" />
+      </view>
+      <view class="field">
+        <view class="field-label">详细说明</view>
+        <textarea class="textarea" value="{{content}}" placeholder="复现步骤、预期结果，或者你希望增加的功能"
+          placeholder-style="line-height: 42rpx;" maxlength="1000" bindinput="onContent" />
+      </view>
+      <view wx:if="{{error}}" class="notice notice-warn mb-16">{{error}}</view>
+      <button class="btn btn-block" bindtap="onSubmit" disabled="{{submitting}}">
+        {{submitting ? '提交中…' : '提交'}}
+      </button>
+    </view>
+  </view>
+
+  <view class="fb-title">我的反馈</view>
+  <view wx:if="{{!list.length && !loading}}" class="empty">还没有提交过反馈</view>
+
+  <view wx:for="{{list}}" wx:for-item="item" wx:key="id" class="card-flat">
+    <view class="row-between">
+      <view class="row gap-8">
+        <text class="chip">{{item.categoryName}}</text>
+        <text class="chip {{item.status === 'done' ? 'chip-ok' : ''}}">{{item.statusName}}</text>
+      </view>
+      <text class="t-muted">{{item.createdAtText}}</text>
+    </view>
+    <view class="t-title mt-8">{{item.title}}</view>
+    <view class="t-sub mt-8">{{item.content}}</view>
+
+    <view class="fb-steps mt-16">
+      <view wx:for="{{steps}}" wx:for-item="step" wx:for-index="idx" wx:key="key"
+        class="fb-step {{idx <= item.stepIndex ? 'fb-step-done' : ''}}">
+        <view class="fb-step-dot"></view>
+        <view class="fb-step-name">{{step.name}}</view>
+      </view>
+    </view>
+
+    <view wx:if="{{item.reply}}" class="notice mt-16">
+      <view class="t-strong">开发者回复</view>
+      <view class="mt-8">{{item.reply}}</view>
+      <view wx:if="{{item.repliedAtText}}" class="t-muted mt-8">{{item.repliedAtText}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+</view>

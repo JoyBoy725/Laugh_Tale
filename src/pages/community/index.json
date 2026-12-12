@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "社区",
+  "usingComponents": {
+    "login-panel": "/components/login-panel/login-panel",
+    "ai-ask": "/components/ai-ask/ai-ask",
+    "post-card": "/components/post-card/post-card"
+  }
+}

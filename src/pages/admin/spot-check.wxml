@@ -1,0 +1,70 @@
+<view class="page">
+  <view wx:if="{{!allowed && !loading}}" class="empty">只有审查员可以抽检评论</view>
+
+  <block wx:else>
+    <view class="sc-head">
+      <view class="t-body">评论先发后审：发布时过敏感词，事后由 AI 抽检。</view>
+      <view class="t-muted mt-8">AI 只给结论，是否删除由你决定。抽过的评论不会再被抽到。</view>
+
+      <view wx:if="{{!aiEnabled}}" class="notice mt-12">AI 审核已在配置里关闭，无法抽检。</view>
+      <view wx:if="{{error}}" class="notice notice-warn mt-12">{{error}}</view>
+
+      <view class="row gap-12 mt-16">
+        <button class="btn flex-1" bindtap="onRunSpotCheck" disabled="{{running || !aiEnabled}}">
+          {{running ? '抽检中…' : '抽检最新 20 条评论'}}
+        </button>
+      </view>
+      <view wx:if="{{running}}" class="t-muted mt-12">{{progress}}</view>
+    </view>
+
+    <!-- 本轮结果：AI 判违规的当场列出来 -->
+    <view wx:if="{{hits.length}}" class="sc-section">
+      <view class="sc-title">本轮发现 {{hits.length}} 条可疑</view>
+      <view wx:for="{{hits}}" wx:for-item="item" wx:key="commentId" class="card-flat">
+        <view class="row-between">
+          <text class="chip chip-warn">AI 判定违规</text>
+          <text wx:if="{{item.confidence}}" class="chip">把握度 {{item.confidence}}</text>
+        </view>
+        <view class="t-muted mt-8">{{item.ownerName}} · 帖子：{{item.postTitle || '（未知）'}}</view>
+        <view class="sc-excerpt mt-8">{{item.content}}</view>
+        <view wx:if="{{item.reason}}" class="t-sub mt-8">AI 说明：{{item.reason}}</view>
+        <view class="t-muted mt-8">处理方式见下方「待处理」列表。</view>
+      </view>
+    </view>
+
+    <!-- 历次抽检留下的待处理记录：这里才是真正做决定的地方 -->
+    <view class="sc-section">
+      <view class="sc-title">待处理 {{pending.length}} 条</view>
+      <view wx:if="{{!pending.length && !loading}}" class="empty">没有待处理的抽检结果</view>
+
+      <view wx:for="{{pending}}" wx:for-item="item" wx:key="id" class="card-flat">
+        <view class="row-between">
+          <view class="row gap-8">
+            <text class="chip chip-warn">AI 判定违规</text>
+            <text wx:if="{{item.confidence}}" class="chip">把握度 {{item.confidence}}</text>
+          </view>
+          <text class="t-muted">{{item.createdAtText}}</text>
+        </view>
+
+        <!-- 证据快照：评论删掉后这里仍然留有内容 -->
+        <view class="sc-excerpt mt-12" data-post="{{item.postId}}" data-comment="{{item.commentId}}"
+          bindtap="onOpenTarget">
+          <view class="t-muted">评论人：{{item.ownerName}}</view>
+          <view class="t-body mt-8">{{item.excerpt}}</view>
+          <view class="t-muted mt-8 sc-link">查看原评论</view>
+        </view>
+
+        <view wx:if="{{item.reason}}" class="t-sub mt-12">AI 说明：{{item.reason}}</view>
+
+        <view class="row gap-12 mt-16">
+          <button class="btn btn-sm sc-remove" data-id="{{item.id}}" bindtap="onRemove"
+            disabled="{{acting}}">删除评论</button>
+          <button class="btn btn-sm btn-ghost" data-id="{{item.id}}" bindtap="onPass"
+            disabled="{{acting}}">放过</button>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{loading}}" class="loading">加载中…</view>
+  </block>
+</view>

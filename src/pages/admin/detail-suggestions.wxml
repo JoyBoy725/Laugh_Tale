@@ -1,0 +1,87 @@
+<view class="page">
+  <view wx:if="{{!allowed && !loading}}" class="empty">只有开发者可以处理详情申请</view>
+
+  <block wx:else>
+    <scroll-view class="ds-chips" scroll-x>
+      <view wx:for="{{filters}}" wx:for-item="item" wx:key="key"
+        class="chip ds-chip {{item.key === filter ? 'chip-active' : ''}}"
+        data-key="{{item.key}}" bindtap="onFilter">{{item.name}}</view>
+    </scroll-view>
+
+    <view class="ds-head">
+      <view class="t-muted">
+        采纳只把申请结案，条目内容不会自动改 —— 采纳后请点「去改这个条目」自己编辑。
+      </view>
+    </view>
+
+    <view wx:if="{{error}}" class="notice notice-warn ds-pad">{{error}}</view>
+    <view wx:if="{{!list.length && !loading}}" class="empty">这个状态下没有申请</view>
+
+    <view wx:for="{{list}}" wx:for-item="item" wx:key="id" class="card-flat">
+      <view class="row-between">
+        <view class="row gap-8">
+          <text class="chip">{{item.kindName}}</text>
+          <text class="chip {{item.isPending ? 'chip-warn' : (item.status === 'accepted' ? 'chip-ok' : '')}}">
+            {{item.statusName}}
+          </text>
+        </view>
+        <text class="t-muted">{{item.createdAtText}}</text>
+      </view>
+
+      <!-- 用户提交的内容 -->
+      <view class="ds-content mt-12">{{item.content}}</view>
+      <view class="t-muted mt-8">{{item.authorName}} 提交</view>
+
+      <!-- 提交当时的条目快照：条目后来改过甚至删掉，这里的证据仍然完整 -->
+      <view class="ds-snapshot mt-12">
+        <view class="row-between">
+          <view class="flex-1">
+            <view class="t-muted">针对条目</view>
+            <view class="t-body">{{item.itemName}}</view>
+          </view>
+          <text class="t-muted">{{item.itemExists ? '条目还在' : '条目已被删除'}}</text>
+        </view>
+        <view wx:if="{{item.buildingName}}" class="t-muted mt-8">建筑：{{item.buildingName}}</view>
+
+        <view class="t-muted mt-8 ds-link" data-id="{{item.id}}" bindtap="onToggleSnapshot">
+          {{expanded[item.id] ? '收起提交时的条目内容' : '查看提交时的条目内容'}}
+        </view>
+
+        <view wx:if="{{expanded[item.id]}}" class="ds-snap-body">
+          <view wx:if="{{item.snapshotName}}" class="t-sub">名称：{{item.snapshotName}}</view>
+          <view wx:if="{{item.snapshotPrice}}" class="t-sub mt-8">价格：{{item.snapshotPrice}}</view>
+          <view wx:if="{{item.snapshotSummary}}" class="t-sub mt-8">简要介绍：{{item.snapshotSummary}}</view>
+          <view wx:if="{{item.snapshotContent}}" class="t-sub mt-8 ds-snap-content">{{item.snapshotContent}}</view>
+          <view wx:for="{{item.snapshotAttrs}}" wx:for-item="attr" wx:key="key" class="t-muted mt-8">
+            {{attr.label}}：{{attr.value}}
+          </view>
+          <view wx:if="{{!item.snapshotContent && !item.snapshotAttrs.length}}" class="t-muted mt-8">
+            提交时这个条目没有正文和属性
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{item.isPending}}" class="row gap-12 mt-16">
+        <button class="btn btn-sm flex-1" data-id="{{item.id}}" bindtap="onAccept"
+          disabled="{{acting}}">采纳</button>
+        <button class="btn btn-sm btn-ghost flex-1" data-id="{{item.id}}" bindtap="onDismiss"
+          disabled="{{acting}}">驳回</button>
+      </view>
+
+      <view wx:if="{{item.isPending && item.itemExists}}" class="mt-12">
+        <button class="btn btn-sm btn-ghost btn-block" data-building="{{item.buildingId}}"
+          data-item="{{item.itemId}}" bindtap="onEditItem">去改这个条目</button>
+      </view>
+      <view wx:if="{{!item.isPending && item.itemExists}}" class="mt-12">
+        <button class="btn btn-sm btn-ghost btn-block" data-building="{{item.buildingId}}"
+          data-item="{{item.itemId}}" bindtap="onEditItem">查看 / 修改这个条目</button>
+      </view>
+
+      <view wx:if="{{!item.isPending}}" class="t-muted mt-12">
+        {{item.handledByName}} · {{item.handledAtText}}{{item.handleNote ? ' · ' + item.handleNote : ''}}
+      </view>
+    </view>
+
+    <view wx:if="{{loading}}" class="loading">加载中…</view>
+  </block>
+</view>
